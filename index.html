@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Dinosumas</title>
-<meta name="claude:search" content="Juego infantil de cálculo con dinosaurios: sumas, restas y multiplicaciones en 50 niveles que suben muy poco a poco. Se responde eligiendo entre opciones o escribiendo el número, con dibujos para contar, dinosaurios que se ganan y sobres con 40 cartas coleccionables de dinosaurios, animales, hadas y seres fantásticos. Paisajes ilustrados de pradera, playa, selva, nieve y espacio. Juego de matemáticas para niños, tablas de multiplicar.">
+<meta name="claude:search" content="Juego infantil de cálculo con dinosaurios: sumas, restas y multiplicaciones en 50 niveles que suben muy poco a poco. Se responde eligiendo entre opciones o escribiendo el número, con dibujos para contar, nueve historias para aprender tocando, dinosaurios que se ganan y sobres con 40 cartas coleccionables de dinosaurios, animales, hadas y seres fantásticos. Paisajes ilustrados de pradera, playa, selva, nieve y espacio. Juego de matemáticas para niños, tablas de multiplicar.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap">
 <style>
@@ -44,7 +44,8 @@ button:focus-visible,select:focus-visible{outline:5px solid #fff;outline-offset:
 .stone{position:relative;width:min(100%,17vh,130px);aspect-ratio:1;border-radius:46% 54% 50% 50%;background:#fff;box-shadow:0 8px 0 #a9b8d6;font-weight:700;font-size:clamp(24px,6vmin,46px);display:grid;place-items:center;line-height:1}
 .stone:nth-child(even){translate:0 14px}
 .stone.now{background:var(--sun);box-shadow:0 8px 0 #c98a00}
-.stone[disabled]{background:#c9d4ea;color:#51608a;box-shadow:0 8px 0 #93a3c6;cursor:default}
+.stone.later{background:#dfe7f6;box-shadow:0 8px 0 #93a3c6}
+.num{display:grid;justify-items:center;gap:.08em}.num small{font-size:max(.62em,17px);color:var(--blue);line-height:1;white-space:nowrap}.stone.now small{color:var(--ink)}
 .stone .st{position:absolute;bottom:-12px;display:flex}
 .stone .st svg{width:clamp(18px,3.6vmin,28px);height:clamp(18px,3.6vmin,28px)}
 .stone .mini{position:absolute;width:80%;bottom:78%;pointer-events:none}
@@ -157,6 +158,28 @@ select{font:inherit;font-size:18px;color:var(--ink);background:#e4eaf6;border:0;
 @media(max-aspect-ratio:1/1){.album{grid-template:repeat(3,minmax(0,1fr))/repeat(3,minmax(0,1fr));gap:12px}.album .cc{height:min(100%,38vw)}.three{grid-template:repeat(2,minmax(0,1fr))/repeat(2,minmax(0,1fr))}.three .cc{height:min(100%,58vw)}.three .cc:last-child{grid-column:1/3}.home .menu,.end .menu{gap:12px}.home .big,.end .big{padding:.45em .8em}}
 @media(max-height:480px){.menu{padding-bottom:4px}.big{min-height:48px;padding:.3em 1em}.album .cc{height:min(100%,34vh)}}
 
+.tales{display:grid;grid-template:repeat(3,minmax(0,1fr))/repeat(3,minmax(0,1fr));gap:14px;max-width:1100px;width:100%;margin:0 auto;padding-bottom:6px}
+.tcard{position:relative;display:flex;align-items:center;gap:12px;background:var(--f);color:#fff;border-radius:26px;padding:10px;box-shadow:0 7px 0 rgba(20,30,70,.35);text-align:left}
+.tcard:active{transform:translateY(5px);box-shadow:none}
+.tcard .art{height:100%;aspect-ratio:1;border-radius:18px;overflow:hidden;flex:none;max-width:48%}.tcard .art svg{width:100%;height:100%;display:block}
+.tcard b{font-size:clamp(16px,3.4vmin,28px);line-height:1.1;font-weight:700;flex:1}
+.tcard i{position:absolute;top:-8px;left:-6px;width:38px;height:38px;border-radius:50%;background:#fff;color:var(--f);font:700 30px/36px Fredoka,sans-serif;text-align:center}
+.tcard u{position:absolute;right:-4px;top:-10px;width:36px;height:36px}
+.tell{background:#fff;border-radius:24px;padding:.45em .9em;font-weight:600;font-size:clamp(20px,4.6vmin,38px);line-height:1.2;text-align:center;max-width:1100px;margin:0 auto;flex:none}
+.steps{display:flex;gap:6px;background:#fff;border-radius:16px;padding:11px 12px}.steps i{width:14px;height:14px;border-radius:50%;background:#c9d4ea}.steps i.y{background:var(--ok)}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.3fr) minmax(0,1fr);gap:12px;max-width:1240px;width:100%;margin:0 auto}
+.who{display:grid;align-items:end;min-height:0}.who svg{width:100%;height:100%;max-height:44vh;overflow:visible}.who.z svg{transform:scaleX(1)}
+#tb{flex:1 1 0;min-height:0;width:100%}#tb svg{width:100%;height:100%;display:block;font-family:Fredoka,sans-serif}
+.stage .eq{font-size:clamp(30px,min(6vw,11vh),84px);min-height:1.2em}
+.tap{cursor:pointer;outline:none}.tap:focus-visible>rect:first-child{stroke:var(--ink);stroke-width:2}
+.hint{animation:hint 1.5s calc(var(--k)*.12s) ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}@keyframes hint{30%{transform:scale(1.13) rotate(-5deg)}60%{transform:none}}
+.bub{pointer-events:none}
+#tn{display:grid;justify-items:center;flex:none;padding-bottom:7px}.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;width:100%;max-width:640px}.pick .opt{font-size:clamp(34px,8vmin,64px);min-height:clamp(56px,11vh,96px);border-radius:24px}
+.pals{display:flex;gap:4vw;justify-content:center;min-height:0;width:100%}.pals div{height:100%;max-width:44%;aspect-ratio:1}.pals svg{width:100%;height:100%}
+@media(max-aspect-ratio:1/1){.stage{grid-template:minmax(0,1fr) minmax(0,2fr)/1fr 1fr}.stage .board{grid-area:2/1/3/3}.who svg{max-height:none}.who.z{grid-area:1/2}.stage .eq{font-size:clamp(30px,9vw,76px)}
+.tcard{flex-direction:column;padding:8px;gap:4px;text-align:center}.tcard .art{height:auto;max-width:none;width:auto;flex:1 1 0;max-width:100%}.tcard b{flex:none;min-height:2.2em;display:grid;place-items:center}}
+@media(max-height:480px){.tell{font-size:18px;padding:.3em .8em}.stage .board{flex-direction:row;padding:6px 12px}.stage #tb{height:100%;align-self:stretch}.stage .eq{font-size:30px}.stage .eq:empty{display:none}.pick .opt{min-height:48px;font-size:30px}}
+
 .hop{animation:hop .55s ease-out}
 .no{animation:no .4s}
 .idle{animation:idle 2.6s ease-in-out infinite;transform-origin:50% 100%}
@@ -194,7 +217,7 @@ const L=[
  ['Restas hasta 10',R('−',7,10,1,8,(a,b)=>a>b)],
  ['La tabla del 2, hasta 5',T(2,1,5),1],
  ['Amigos del 10',miss(R('+',1,9,1,9,(a,b)=>a+b===10)),1],
- ['Sumas y restas hasta 10',[3,5]],
+ ['Sumas y restas hasta 10',[4,5]],
  ['Repaso de la pradera',[4,5,6]],
  // Playa: hasta 20
  ['Diez y pico',R('+',10,10,1,9),1],
@@ -247,6 +270,8 @@ const ans=q=>q.m?q.b:q.op==='+'?q.a+q.b+(q.c||0):q.op==='−'?q.a-q.b:q.a*q.b;
 const key=q=>[q.op,q.a,q.b,q.c||0,q.m||0].join('|');
 const text=q=>q.m?`${q.a} + ? = ${q.a+q.b}`:`${q.a} ${q.op} ${q.b}${q.c?' + '+q.c:''}`;
 const hard=q=>q.op==='×'?q.a*q.b:q.op==='+'?q.a+q.b:q.a/2+q.b;
+// lo que se practica en un nivel, en signos: «+», «+ −», «×5»
+const signs=i=>{const t=L[i][0].match(/tabla del (\d+)/);if(t)return '×'+t[1];const o=new Set(),go=p=>p.forEach(q=>typeof q==='number'?go(L[q][1]):o.add(q.op));go(L[i][1]);return ['+','−','×'].filter(x=>o.has(x)).join(' ')};
 const pick=i=>{const p=L[i][1];return typeof p[0]==='number'?pick(p[rnd(p.length)]):p[rnd(p.length)]};
 function lesson(i){
   const out=[],seen={};
@@ -266,7 +291,7 @@ function options(q,n){
 
 /* ---------- Guardado (en este dispositivo) ---------- */
 const KEY='dinosumas1';
-const fresh=()=>({open:0,stars:{},miss:{},ok:{'+':0,'−':0,'×':0},tot:{'+':0,'−':0,'×':0},free:{},gems:0,packs:0,cards:{},mode:'o',sound:true,pic:'help',dino:0});
+const fresh=()=>({open:0,stars:{},miss:{},ok:{'+':0,'−':0,'×':0},tot:{'+':0,'−':0,'×':0},free:{},gems:0,packs:0,cards:{},tales:{},mode:'o',sound:true,pic:'help',dino:0});
 let S=fresh();
 try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');S={...S,...o};if(o.ok&&o.packs===undefined)S.packs=Math.min(5,Math.floor((S.ok['+']+S.ok['−']+S.ok['×'])/10))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -470,6 +495,102 @@ function gem(){ // devuelve true si con este acierto se gana un sobre
 }
 const meter=()=>`<span class="pk">${PACK}</span>${S.gems}/${GOAL}`;
 
+/* ---------- Historias: se aprende tocando, juntando y quitando ---------- */
+const TH={manzana:THING[0],concha:THING[1],
+ galleta:()=>`<circle cx="10" cy="10" r="8.500" fill="#d9963f"/><circle cx="10" cy="10" r="8.500" fill="none" stroke="#a5662a" stroke-width="1.2"/><g fill="#5e3216"><circle cx="7" cy="7" r="1.6"/><circle cx="13" cy="8" r="1.500"/><circle cx="8" cy="13" r="1.500"/><circle cx="13" cy="13.500" r="1.300"/></g>`,
+ flor:c=>`<path d="M10 11v8" stroke="#3f9b3c" stroke-width="2" stroke-linecap="round"/>${[0,72,144,216,288].map(r=>`<circle cx="10" cy="3.800" r="3.300" fill="${c}" transform="rotate(${r} 10 8)"/>`).join('')}<circle cx="10" cy="8" r="2.600" fill="#ffd84a"/>`,
+ bambu:()=>`<path d="M10 2v16" stroke="#4aa644" stroke-width="5" stroke-linecap="round"/><path d="M7 7.500h6M7 13h6" stroke="#2d7d33" stroke-width="1.500"/><path d="M12 7q5-1 6-5-5 0-6 5z" fill="#6cc25a"/>`,
+ zanahoria:()=>`<path d="M6 7h8q0 7-4 12Q6 14 6 7z" fill="#f28b3c"/><path d="M7 10.500h3m0 3h2.500" stroke="#c45d0a" stroke-width="1.100" stroke-linecap="round"/><path d="M10 7Q5 6 5 1q5 1 5 6 0-5 5-6 0 5-5 6z" fill="#3f9b3c"/>`,
+ gema:c=>`<path d="M5 3h10l4 5-9 10L1 8z" fill="${c}"/><path d="M5 3l5 5 5-5M1 8h18M10 8v10" stroke="#fff" stroke-width="1" opacity=".7" fill="none"/>`};
+const ROJO='#e0444a',VERDE='#6cb83f',ROSA='#f0609a',LILA='#9a4fd2',AZUL='#2f8fe0';
+// g: cuántas cosas hay en cada grupo · lay: cómo se colocan · do: qué se hace · a: respuesta
+const TALES=[
+ {n:'La merienda',op:'+',w:0,who:[0,1],pp:[
+  {t:'Rex trae 3 manzanas rojas. ¡Tócalas para contarlas!',g:[3],th:['manzana'],c:[ROJO],do:'count'},
+  {t:'Triceratops trae 2 verdes. ¡Cuéntalas también!',g:[3,2],th:['manzana','manzana'],c:[ROJO,VERDE],do:'count',only:[1,0]},
+  {t:'Ahora las juntan. ¡Cuéntalas todas!',g:[3,2],th:['manzana','manzana'],c:[ROJO,VERDE],lay:'join',do:'count',eq:'3 + 2'},
+  {t:'¿Cuántas manzanas hay?',g:[3,2],th:['manzana','manzana'],c:[ROJO,VERDE],lay:'join',eq:'3 + 2 = ?',a:5},
+  {t:'¡Sumar es juntar!',g:[3,2],th:['manzana','manzana'],c:[ROJO,VERDE],lay:'join',eq:'3 + 2 = 5'}]},
+ {n:'Más conchas',op:'+',w:1,who:[20,22],pp:[
+  {t:'Cangrejo ya tiene 6 conchas.',g:[6],th:['concha'],c:[ROSA],eq:'6'},
+  {t:'Delfín le trae 3 más.',g:[6,3],th:['concha','concha'],c:[ROSA,LILA],eq:'6 + 3'},
+  {t:'No empieces otra vez. ¡Sigue contando desde el 6!',g:[6,3],th:['concha','concha'],c:[ROSA,LILA],do:'count',only:[1,0],from:6,eq:'6 + 3'},
+  {t:'¿Cuántas conchas hay?',g:[6,3],th:['concha','concha'],c:[ROSA,LILA],eq:'6 + 3 = ?',a:9},
+  {t:'Guarda el número grande y sigue contando: 7, 8, 9.',g:[6,3],th:['concha','concha'],c:[ROSA,LILA],eq:'6 + 3 = 9'}]},
+ {n:'La caja de 10',op:'+',w:4,who:[36,32],pp:[
+  {t:'Robot tiene 8 galletas. En su caja caben 10.',g:[8],th:['galleta'],lay:'ten',eq:'8'},
+  {t:'¿Cuántos huecos quedan en la caja?',g:[8],th:['galleta'],lay:'ten',eq:'8 + ? = 10',a:2},
+  {t:'Dragón trae 5 galletas. ¡Toca 2 para llenar la caja!',g:[8,5],th:['galleta','galleta'],lay:'ten',do:'fill',need:2,eq:'8 + 5'},
+  {t:'La caja tiene 10 y fuera hay 3. ¿Cuántas son?',g:[10,3],th:['galleta','galleta'],lay:'ten',eq:'10 + 3 = ?',a:13},
+  {t:'Primero llena el 10. ¡Así es más fácil!',g:[10,3],th:['galleta','galleta'],lay:'ten',eq:'8 + 5 = 13'}]},
+ {n:'El fantasma glotón',op:'−',w:3,who:[8,35],pp:[
+  {t:'León hace 5 galletas. ¡Cuéntalas!',g:[5],th:['galleta'],do:'count'},
+  {t:'Fantasmita tiene hambre. ¡Toca 2 galletas para dárselas!',g:[5],th:['galleta'],do:'take',need:2,eq:'5 − 2'},
+  {t:'¿Cuántas galletas quedan?',g:[5],th:['galleta'],gone:2,eq:'5 − 2 = ?',a:3},
+  {t:'¡Restar es quitar!',g:[5],th:['galleta'],gone:2,eq:'5 − 2 = 3'}]},
+ {n:'La ola traviesa',op:'−',w:1,who:[19,17],pp:[
+  {t:'Tortuga tiene 9 conchas en la arena.',g:[9],th:['concha'],c:[ROSA],eq:'9'},
+  {t:'¡Una ola! Toca 3 conchas y cuenta hacia atrás.',g:[9],th:['concha'],c:[ROSA],do:'take',need:3,eq:'9 − 3'},
+  {t:'¿Cuántas conchas quedan?',g:[9],th:['concha'],c:[ROSA],gone:3,eq:'9 − 3 = ?',a:6},
+  {t:'Para restar, cuenta hacia atrás: 8, 7, 6.',g:[9],th:['concha'],c:[ROSA],gone:3,eq:'9 − 3 = 6'}]},
+ {n:'¿Quién tiene más?',op:'−',w:2,who:[10,12],pp:[
+  {t:'Panda tiene 7 bambús. Conejo tiene 4 zanahorias.',g:[7,4],th:['bambu','zanahoria'],lay:'rows'},
+  {t:'Mira las parejas. ¡Toca los bambús que están solos!',g:[7,4],th:['bambu','zanahoria'],lay:'rows',do:'count',only:[0,4],eq:'7 − 4'},
+  {t:'¿Cuántos más tiene Panda?',g:[7,4],th:['bambu','zanahoria'],lay:'rows',eq:'7 − 4 = ?',a:3},
+  {t:'Restar también es ver cuántos hay de más.',g:[7,4],th:['bambu','zanahoria'],lay:'rows',eq:'7 − 4 = 3'}]},
+ {n:'Las cestas del hada',op:'×',w:0,who:[24,30],pp:[
+  {t:'El hada tiene 3 cestas, con 2 flores en cada una.',g:[2,2,2],th:['flor'],c:[ROSA]},
+  {t:'¡Toca cada cesta y cuenta de 2 en 2!',g:[2,2,2],th:['flor'],c:[ROSA],do:'row',eq:'2 + 2 + 2'},
+  {t:'3 veces 2 flores, ¿cuántas son?',g:[2,2,2],th:['flor'],c:[ROSA],eq:'3 × 2 = ?',a:6},
+  {t:'Multiplicar es sumar lo mismo varias veces.',g:[2,2,2],th:['flor'],c:[ROSA],eq:'3 × 2 = 6'}]},
+ {n:'El huerto',op:'×',w:2,who:[28,12],pp:[
+  {t:'Gnomo planta 4 filas, con 5 zanahorias en cada una.',g:[5,5,5,5],th:['zanahoria'],lay:'rows'},
+  {t:'¡Toca cada fila y cuenta de 5 en 5!',g:[5,5,5,5],th:['zanahoria'],lay:'rows',do:'row',eq:'5 + 5 + 5 + 5'},
+  {t:'4 filas de 5, ¿cuántas son?',g:[5,5,5,5],th:['zanahoria'],lay:'rows',eq:'4 × 5 = ?',a:20},
+  {t:'Con filas iguales se cuenta a saltos: 5, 10, 15, 20.',g:[5,5,5,5],th:['zanahoria'],lay:'rows',eq:'4 × 5 = 20'}]},
+ {n:'El espejo mágico',op:'×',w:4,who:[39,31],pp:[
+  {t:'Unicornio pone 3 filas de 4 gemas. ¡Toca cada fila!',g:[4,4,4],th:['gema'],c:[AZUL],lay:'rows',do:'row',eq:'3 × 4'},
+  {t:'¿Cuántas gemas hay?',g:[4,4,4],th:['gema'],c:[AZUL],lay:'rows',eq:'3 × 4 = ?',a:12},
+  {t:'La reina gira el espejo: 4 filas de 3. ¡Toca cada fila!',g:[3,3,3,3],th:['gema'],c:[LILA],lay:'rows',do:'row',eq:'4 × 3'},
+  {t:'¿Y ahora cuántas hay?',g:[3,3,3,3],th:['gema'],c:[LILA],lay:'rows',eq:'4 × 3 = ?',a:12},
+  {t:'¡Da igual el orden! Siempre salen 12.',g:[3,3,3,3],th:['gema'],c:[LILA],lay:'rows',eq:'3 × 4 = 4 × 3'}]}];
+const OPN={'+':'Sumar','−':'Restar','×':'Multiplicar'},OPC={'+':'blue','−':'red','×':'teal'};
+const page=()=>TALES[V.h].pp[V.p];
+const canTap=(p,g,i)=>p.do==='count'?!p.only||(g===p.only[0]&&i>=p.only[1]):p.do==='take'||p.do==='row'||(p.do==='fill'&&g===1)||p.a!==undefined;
+const need=p=>p.a!==undefined||!p.do?0:p.need||(p.do==='row'?p.g.length:p.only?p.g[p.only[0]]-p.only[1]:p.g.reduce((a,b)=>a+b,0));
+function taleBoard(p){
+  const m=V.m,g=p.do==='fill'?[p.g[0]+m.length,p.g[1]-m.length]:p.g,S2=23,total=p.g[0];
+  let s='',W=0,H=0,x0=0,k0=0;
+  const pad=(x,y,w,h,f,v)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${f}" ${v!==undefined?`data-do="it" data-v="${v}" class="tap"`:''}/>`;
+  const bub=(x,y,n)=>`<g class="bub"><circle cx="${x}" cy="${y}" r="7.500" fill="${INK}"/><text x="${x}" y="${y+3.300}" text-anchor="middle" font-size="${n>9?8.500:10}" font-weight="700" fill="#fff">${n}</text></g>`;
+  if(p.lay==='ten'){s+=pad(0,0,5*S2+7,2*S2+7,'#e9d3ae');for(let i=0;i<10;i++)s+=`<rect x="${4+(i%5)*S2}" y="${4+(i/5|0)*S2}" width="21" height="21" rx="5" fill="#fffaf0" stroke="#c9a46a"/>`;W=5*S2+7;H=2*S2+7}
+  g.forEach((n,gi)=>{
+    const row=p.lay==='rows',ten=p.lay==='ten',join=p.lay==='join',key=i=>gi+'.'+i,hit=p.do==='row'&&m.includes('r'+gi);
+    const per=row?99:5,oy=row?gi*27:ten?(gi?64:4):0,w=Math.min(n,per)*S2+5,h=Math.ceil(n/per)*S2+5;
+    if(!join&&!ten)s+=pad(row?0:x0,oy,w,h,hit?'#ffe27a':p.do==='row'?'#e3eeff':'#eef2fb',p.do==='row'?gi+'.0':undefined);
+    for(let i=0;i<n;i++){
+      const j=join?k0+i:i,x=(join||row?3:ten?4.500:x0+3)+(j%per)*S2,y=oy+(ten&&!gi?.5:3)+(j/per|0)*S2;
+      const out=p.do==='take'?m.includes(key(i)):p.gone&&i>=n-p.gone,tap=canTap(p,gi,i)&&!out&&!(ten&&!gi&&p.do);
+      s+=`<g transform="translate(${x} ${y})"${tap?` data-do="it" data-v="${key(i)}" class="tap" role="button" tabindex="0" aria-label="Tocar"`:''}><rect width="22" height="22" fill="transparent"/><g class="${tap&&need(p)&&m.length<need(p)&&!m.includes(key(i))&&!hit?'hint':''}" ${out?'opacity=".25"':''} style="--k:${i}">${TH[p.th[gi]||p.th[0]]((p.c||[])[gi]||(p.c||[])[0]||ROJO)}</g>${out?`<path d="m3 3 14 14m0-14-14 14" stroke="#b3202a" stroke-width="2.200" stroke-linecap="round"/>`:''}</g>`;
+      const at=m.indexOf(key(i));
+      if(p.do!=='fill'&&at>=0)s+=bub(x+15,y+15,p.do==='take'?total-at-1:(p.from||0)+at+1);
+      W=Math.max(W,x+S2+2);H=Math.max(H,y+S2+2);
+    }
+    if(hit){const b=(m.indexOf('r'+gi)+1)*n;s+=bub(row?w+10:x0+w-4,row?oy+h/2:h+5,b)}
+    if(p.do==='row'){W=Math.max(W,row?w+20:W);H=Math.max(H,row?H:h+14)}
+    x0+=w+10;k0+=n;
+  });
+  const mw=Math.max(W,120),mh=Math.max(H,52);
+  return `<svg viewBox="${-(mw-W)/2-3} ${-(mh-H)/2-3} ${mw+6} ${mh+6}">${s}</svg>`;
+}
+const taleDone=()=>{const p=page();return p.a!==undefined?!!V.ok:V.m.length>=need(p)};
+function taleDraw(){ // tablero, cuenta y botón; el resto de la escena no se toca
+  const p=page(),done=taleDone(),last=V.p===TALES[V.h].pp.length-1;
+  $('#tb').innerHTML=taleBoard(p);
+  $('#te').innerHTML=(p.eq||'').split(' ').map(t=>t==='?'?`<span class="box ${V.ok?'good':''}">${V.ok?p.a:'?'}</span>`:`<span>${t}</span>`).join('');
+  $('#tn').innerHTML=p.a!==undefined&&!V.ok?`<div class="pick">${V.op.map(n=>`<button class="opt" data-do="tpick" data-v="${n}" ${V.bad.includes(n)?'disabled':''}>${n}</button>`).join('')}</div>`:`<button class="big" data-do="tnext" ${done?'':'style="visibility:hidden"'}>${last?'¡Fin!':'Seguir'}</button>`;
+}
+
 /* ---------- Paisajes ---------- */
 const tree=(x,y,s,c,d)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-8" y="-50" width="16" height="54" fill="#7a4a21"/><circle cy="-88" r="48" fill="${c}"/><path d="M-38-60a48 48 0 0 0 86-28 60 60 0 0 1-86 28z" fill="${d}"/></g>`;
 const palm=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-10 0Q0-90 24-170l14 4Q16-80 12 0z" fill="#a8682f"/>${[-160,-125,-60,-20,20].map(r=>`<path d="M0 0q50-40 110 6-60-10-110-6z" fill="${r%40?'#2f9b4e':'#1f7d3c'}" transform="translate(30 -168) rotate(${r})"/>`).join('')}<circle cx="26" cy="-158" r="9" fill="#6b3f1d"/><circle cx="40" cy="-156" r="9" fill="#7a4a21"/></g>`;
@@ -500,6 +621,8 @@ let bgNow=-1;
 function scene(w){if(w===bgNow)return;bgNow=w;$('#bg').innerHTML=`<svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="${SKY[w][0]}"/><stop offset=".75" stop-color="${SKY[w][1]}"/></linearGradient></defs><rect width="1200" height="800" fill="url(#sky)"/>${SC[w]()}</svg>`}
 
 /* ---------- Pantallas ---------- */
+const chr=i=>`<svg viewBox="0 0 200 200" aria-hidden="true">${CARDS[i][3]()}</svg>`;
+const taleGo=(h,p)=>show('tale',{h,p,m:[],bad:[],ok:0,op:null});
 let V={s:'home'},timer=0,sure=false;           // V: pantalla y partida en curso
 const later=(f,ms)=>{clearTimeout(timer);timer=setTimeout(f,ms)};
 const wOf=l=>Math.floor(l/10);
@@ -509,15 +632,25 @@ const SCREENS={
  home(){scene(wOf(S.open));
   app.innerHTML=`<div class="bar" style="justify-content:space-between">${modeSwitch()}<button class="ico" data-do="adult" aria-label="Para mayores">${ico('gear')}</button></div>
   <div class="home fill"><h1>Dinosumas</h1><button class="hero" data-do="poke" aria-label="Saludar a ${DINOS[S.dino][0]}"><div class="idle" style="height:100%">${dino(S.dino)}</div></button>
-  <div class="menu"><button class="big" data-do="level" data-v="${S.open}">Jugar nivel ${S.open+1}</button><button class="big alt" data-do="map">Mapa</button><button class="big alt" data-do="free">Libre</button><button class="big alt" data-do="dinos">Dinos</button><button class="big alt" data-do="album">Cartas${S.packs?`<span class="badge" aria-label="${S.packs} sobres por abrir">${S.packs}</span>`:''}</button></div></div>`},
+  <div class="menu"><button class="big" data-do="level" data-v="${S.open}">Jugar nivel ${S.open+1}</button><button class="big alt" data-do="tales">Historias</button><button class="big alt" data-do="map">Niveles</button><button class="big alt" data-do="free">Libre</button><button class="big alt" data-do="dinos">Dinos</button><button class="big alt" data-do="album">Cartas${S.packs?`<span class="badge" aria-label="${S.packs} sobres por abrir">${S.packs}</span>`:''}</button></div></div>`},
  map(){const w=V.w;scene(w);
   const arrow=(d,n,t)=>`<button class="ico" data-do="map" data-v="${w+d}" aria-label="${t}" ${WORLDS[w+d]?'':'style="visibility:hidden"'}>${ico(n)}</button>`;
   app.innerHTML=top_(WORLDS[w],arrow(-1,'back','Mundo anterior')+arrow(1,'fwd','Mundo siguiente'))+
-  `<div class="stones fill">${L.slice(w*10,w*10+10).map((l,i)=>{const n=w*10+i,on=n<=S.open;return `<button class="stone ${n===S.open?'now':''}" data-do="level" data-v="${n}" ${on?'':'disabled'} aria-label="Nivel ${n+1}: ${l[0]}" title="${l[0]}">${n===S.open?`<span class="mini">${dino(S.dino)}</span>`:''}${n+1}${S.stars[n]?stars(S.stars[n]):''}</button>`}).join('')}</div>`},
+  `<div class="stones fill">${L.slice(w*10,w*10+10).map((l,i)=>{const n=w*10+i;return `<button class="stone ${n===S.open?'now':n>S.open?'later':''}" data-do="level" data-v="${n}" aria-label="Nivel ${n+1}: ${l[0]}" title="${l[0]}">${n===S.open?`<span class="mini">${dino(S.dino)}</span>`:''}<span class="num">${n+1}<small>${signs(n)}</small></span>${S.stars[n]?stars(S.stars[n]):''}</button>`}).join('')}</div>`},
  free(){scene(wOf(S.open));
   app.innerHTML=top_('Juego libre')+`<div class="ops fill">${[['+','Sumas'],['−','Restas'],['×','Multiplicar'],['mix','Mezcla']].map(([v,t])=>`<button class="opt w" data-do="freego" data-v="${v}">${v==='mix'?'?':v}<small>${t}</small></button>`).join('')}</div>`},
  dinos(){scene(0);const n=dinosOpen();
   app.innerHTML=top_('Mis dinos')+`<div class="cards fill">${DINOS.map((d,i)=>`<button class="card ${i===S.dino?'me':''}" data-do="dino" data-v="${i}" ${i<n?'':'disabled'}><div class="mini">${dino(i)}</div>${i<n?d[0]:`${i*5} niveles`}</button>`).join('')}</div>`},
+ tales(){scene(0);
+  app.innerHTML=top_('Historias')+`<div class="tales fill">${TALES.map((t,i)=>`<button class="tcard" style="--f:var(--${OPC[t.op]})" data-do="tale" data-v="${i}" aria-label="${OPN[t.op]}: ${t.n}${S.tales[i]?', leída':''}"><span class="art" style="background:${FAM[t.who[0]>>3][2]}">${cardArt(t.who[0])}</span><b>${t.n}</b><i>${t.op}</i>${S.tales[i]?`<u>${star(1)}</u>`:''}</button>`).join('')}</div>`},
+ tale(){const t=TALES[V.h],p=page();scene(t.w);
+  if(p.a!==undefined&&!V.op){const o=new Set([p.a]);for(const x of shuffle([1,-1,2,-2]))if(o.size<3&&p.a+x>0)o.add(p.a+x);V.op=[...o].sort((a,b)=>a-b)}
+  app.innerHTML=`<div class="bar"><button class="ico" data-do="tales" aria-label="Salir">${ico('back')}</button><h2><span class="tag" style="display:inline-block">${t.n}</span></h2><div class="steps" role="img" aria-label="Escena ${V.p+1} de ${t.pp.length}">${t.pp.map((_,i)=>`<i class="${i<=V.p?'y':''}"></i>`).join('')}</div></div>
+  <p class="tell">${p.t}</p><div class="stage fill"><div class="who a">${chr(t.who[0])}</div><div class="board"><div id="tb"></div><div class="eq" id="te"></div></div><div class="who z">${chr(t.who[1])}</div></div><div id="tn"></div>`;
+  taleDraw();say(p.t)},
+ taleend(){const t=TALES[V.h],nx=V.h+1<TALES.length;scene(t.w);
+  app.innerHTML=`<div class="end fill"><h1>¡Has aprendido!</h1><h2 class="tag">${t.pp.at(-1).eq}</h2><div class="pals"><div class="hop">${chr(t.who[0])}</div><div class="hop">${chr(t.who[1])}</div></div>
+  <div class="menu">${V.won?`<button class="big gift" data-do="packs">¡Un sobre!<span class="badge">${S.packs}</span></button>`:''}<button class="big" data-do="freego" data-v="${t.op}">Practicar</button>${nx?`<button class="big alt" data-do="tale" data-v="${V.h+1}">Otra historia</button>`:'<button class="big alt" data-do="tales">Historias</button>'}</div></div>`},
  album(){const w=V.w||0;scene(w);
   const arrow=(d,n,t)=>`<button class="ico" data-do="album" data-v="${w+d}" aria-label="${t}" ${FAM[w+d]?'':'style="visibility:hidden"'}>${ico(n)}</button>`,got=[0,1,2,3,4,5,6,7].filter(i=>S.cards[w*8+i]).length;
   app.innerHTML=top_(`${FAM[w][0]} ${got}/8`,arrow(-1,'back','Familia anterior')+arrow(1,'fwd','Familia siguiente'))+
@@ -537,7 +670,7 @@ const SCREENS={
   const sw=(k,ops)=>`<div class="mode" role="group">${ops.map(([v,t])=>`<button data-do="set" data-k="${k}" data-v="${v}" aria-pressed="${String(S[k])===v}">${t}</button>`).join('')}</div>`;
   const bad=Object.values(S.miss).sort((a,b)=>b.n-a.n).slice(0,8);
   app.innerHTML=top_('Para mayores')+`<div class="panel fill">
-  <div class="row"><span>Nivel en el que va<small>Si los primeros le aburren, empieza más arriba.</small></span><select id="openlvl" aria-label="Nivel en el que va">${L.map((l,i)=>`<option value="${i}" ${i===S.open?'selected':''}>${i+1}. ${l[0]}</option>`).join('')}</select></div>
+  <div class="row"><span>Nivel en el que va<small>Es el que sale en el botón Jugar. En Niveles se puede elegir cualquiera.</small></span><select id="openlvl" aria-label="Nivel en el que va">${L.map((l,i)=>`<option value="${i}" ${i===S.open?'selected':''}>${i+1}. ${l[0]}</option>`).join('')}</select></div>
   <div class="row"><span>Respuestas<small>Elegir entre varias o escribir el número.</small></span>${sw('mode',[['o','Con opciones'],['k','Sin opciones']])}</div>
   <div class="row"><span>Dibujo para contar</span>${sw('pic',[['help','Si hace falta'],['always','Siempre']])}</div>
   <div class="row"><span>Sonidos</span>${sw('sound',[['true','Sí'],['false','No']])}</div>
@@ -554,7 +687,7 @@ const SCREENS={
  end(){scene(wOf(V.l));const pass=V.st>0,last=V.l===L.length-1;
   app.innerHTML=`<div class="end fill"><h1>${V.st===3?'¡Fantástico!':pass?'¡Muy bien!':'¡Casi lo tienes!'}</h1>${stars(V.st)}<div class="hero"><div class="hop" style="height:100%">${dino(V.gift||S.dino)}</div></div>
   ${V.gift?`<h2 class="tag">¡Nuevo amigo: ${DINOS[V.gift][0]}!</h2>`:''}
-  <div class="menu">${pass&&!last?`<button class="big" data-do="level" data-v="${V.l+1}">Siguiente</button>`:''}${S.packs?`<button class="big gift" data-do="packs">Abrir sobre<span class="badge">${S.packs}</span></button>`:''}<button class="big ${pass&&!last?'alt':''}" data-do="level" data-v="${V.l}">Otra vez</button><button class="big alt" data-do="map">Mapa</button></div></div>`}
+  <div class="menu">${pass&&!last?`<button class="big" data-do="level" data-v="${V.l+1}">Siguiente</button>`:''}${S.packs?`<button class="big gift" data-do="packs">Abrir sobre<span class="badge">${S.packs}</span></button>`:''}<button class="big ${pass&&!last?'alt':''}" data-do="level" data-v="${V.l}">Otra vez</button><button class="big alt" data-do="map">Niveles</button></div></div>`}
 };
 function show(s,o){clearTimeout(timer);V=o||{s};V.s=s;SCREENS[s]()}
 
@@ -648,6 +781,18 @@ const DO={
  album:v=>show('album',{w:v!==undefined?+v:V.s==='album'?V.w:0}),
  card:v=>{tone([523,784]);show('card',{i:+v})},
  packs:()=>show('packs'),
+ tales:()=>show('tales'),tale:v=>taleGo(+v,0),
+ it:v=>{const p=page(),ask=p.a!==undefined;if(ask&&V.ok)return;
+  const k=p.do==='row'?'r'+v.split('.')[0]:p.do==='fill'?'f'+V.m.length:v;
+  if(V.m.includes(k)||(!ask&&V.m.length>=need(p)))return;
+  V.m.push(k);buzz(20);const n=V.m.length;tone([p.do==='take'?660-n*50:392+n*(p.do==='row'?70:38)],.12);taleDraw();
+  if(!ask&&taleDone()){tone([523,659,784]);hops()}},
+ tpick:v=>{const p=page();if(V.ok)return;
+  if(+v===p.a){V.ok=1;tone([523,659,784]);buzz(40);$('.tell').textContent='¡Eso es!';say('¡Eso es!');taleDraw();hops()}
+  else{V.bad.push(+v);V.m=[];tone([240,200],.16,'sine');taleDraw();$('.tell').textContent=p.eq.startsWith('8 + ?')?'¡Casi! Cuenta los huecos vacíos.':page().th.length>1&&p.lay==='rows'?'¡Casi! Cuenta los que están solos.':'¡Casi! Toca las cosas para contarlas.';say($('.tell').textContent)}},
+ tnext:()=>{if(!taleDone())return;const h=V.h;if(V.p<TALES[h].pp.length-1){tone([600],.05);taleGo(h,V.p+1);return}
+  const nw=!S.tales[h];S.tales[h]=1;const won=nw&&Object.keys(S.tales).length%3===0;if(won)S.packs++; // un sobre cada tres historias nuevas
+  save();show('taleend',{h,won});party();tone([523,659,784,1047,784,1047],.14);say('¡Has aprendido!')},
  open:()=>{if(S.packs<1||V.tear)return;
   if(V.s!=='packs')show('packs');
   const c=openPack();S.packs--;save();V.tear=1; // las cartas ya son suyas aunque salga a mitad
@@ -674,7 +819,9 @@ const DO={
 };
 app.addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(b&&!b.disabled)DO[b.dataset.do](b.dataset.v,b)});
 app.addEventListener('change',e=>{if(e.target.id==='openlvl'){S.open=+e.target.value;save()}});
+const hops=()=>document.querySelectorAll('.who svg').forEach(e=>{e.classList.remove('hop');void e.getBoundingClientRect();e.classList.add('hop')});
 addEventListener('keydown',e=>{
+  if((e.key==='Enter'||e.key===' ')&&e.target.closest?.('g[data-do]')){e.preventDefault();DO.it(e.target.closest('g[data-do]').dataset.v);return}
   if(V.s!=='play'||S.mode!=='k'||e.ctrlKey||e.metaKey||e.altKey)return;
   if(/^[0-9]$/.test(e.key))DO.key(e.key);else if(e.key==='Backspace')DO.del();else if(e.key==='Enter'){e.preventDefault();DO.ok()}
 });
