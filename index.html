@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Dinosumas</title>
-<meta name="claude:search" content="Juego infantil de cálculo con dinosaurios: sumas, restas y multiplicaciones en 50 niveles que suben muy poco a poco. Se responde eligiendo entre opciones o escribiendo el número, con dibujos para contar, nueve historias para aprender tocando, dinosaurios que se ganan y sobres con 40 cartas coleccionables de dinosaurios, animales, hadas y seres fantásticos. Paisajes ilustrados de pradera, playa, selva, nieve y espacio. Juego de matemáticas para niños, tablas de multiplicar.">
+<meta name="claude:search" content="Juego infantil de cálculo con dinosaurios: sumas, restas y multiplicaciones en 50 niveles que suben muy poco a poco. Se responde eligiendo entre opciones o escribiendo el número, con dibujos para contar, una serie de dibujos animados de nueve episodios en la que las cuentas resuelven la aventura, dinosaurios que se ganan y sobres con 40 cartas coleccionables de dinosaurios, animales, hadas y seres fantásticos. Paisajes ilustrados de pradera, playa, selva, nieve y espacio. Juego de matemáticas para niños, tablas de multiplicar.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap">
 <style>
@@ -166,19 +166,58 @@ select{font:inherit;font-size:18px;color:var(--ink);background:#e4eaf6;border:0;
 .tcard i{position:absolute;top:-8px;left:-6px;width:38px;height:38px;border-radius:50%;background:#fff;color:var(--f);font:700 30px/36px Fredoka,sans-serif;text-align:center}
 .tcard u{position:absolute;right:-4px;top:-10px;width:36px;height:36px}
 .tell{background:#fff;border-radius:24px;padding:.45em .9em;font-weight:600;font-size:clamp(20px,4.6vmin,38px);line-height:1.2;text-align:center;max-width:1100px;margin:0 auto;flex:none}
-.steps{display:flex;gap:6px;background:#fff;border-radius:16px;padding:11px 12px}.steps i{width:14px;height:14px;border-radius:50%;background:#c9d4ea}.steps i.y{background:var(--ok)}
-.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.3fr) minmax(0,1fr);gap:12px;max-width:1240px;width:100%;margin:0 auto}
-.who{display:grid;align-items:end;min-height:0}.who svg{width:100%;height:100%;max-height:44vh;overflow:visible}.who.z svg{transform:scaleX(1)}
 #tb{flex:1 1 0;min-height:0;width:100%}#tb svg{width:100%;height:100%;display:block;font-family:Fredoka,sans-serif}
-.stage .eq{font-size:clamp(30px,min(6vw,11vh),84px);min-height:1.2em}
+.quiz .eq{font-size:clamp(30px,min(5.4vw,11vh),80px);min-height:1.2em}
 .tap{cursor:pointer;outline:none}.tap:focus-visible>rect:first-child{stroke:var(--ink);stroke-width:2}
 .hint{animation:hint 1.5s calc(var(--k)*.12s) ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}@keyframes hint{30%{transform:scale(1.13) rotate(-5deg)}60%{transform:none}}
 .bub{pointer-events:none}
 #tn{display:grid;justify-items:center;flex:none;padding-bottom:7px}.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;width:100%;max-width:640px}.pick .opt{font-size:clamp(34px,8vmin,64px);min-height:clamp(56px,11vh,96px);border-radius:24px}
 .pals{display:flex;gap:4vw;justify-content:center;min-height:0;width:100%}.pals div{height:100%;max-width:44%;aspect-ratio:1}.pals svg{width:100%;height:100%}
-@media(max-aspect-ratio:1/1){.stage{grid-template:minmax(0,1fr) minmax(0,2fr)/1fr 1fr}.stage .board{grid-area:2/1/3/3}.who svg{max-height:none}.who.z{grid-area:1/2}.stage .eq{font-size:clamp(30px,9vw,76px)}
+@media(max-aspect-ratio:1/1){
 .tcard{flex-direction:column;padding:8px;gap:4px;text-align:center}.tcard .art{height:auto;max-width:none;width:auto;flex:1 1 0;max-width:100%}.tcard b{flex:none;min-height:2.2em;display:grid;place-items:center}}
-@media(max-height:480px){.tell{font-size:18px;padding:.3em .8em}.stage .board{flex-direction:row;padding:6px 12px}.stage #tb{height:100%;align-self:stretch}.stage .eq{font-size:30px}.stage .eq:empty{display:none}.pick .opt{min-height:48px;font-size:30px}}
+.tcard b small{display:block;font-size:.72em;font-weight:600;opacity:.9}
+.learn{text-align:center;font-size:clamp(20px,4vmin,34px)}.learn b{font-size:1.4em}
+.ep{position:absolute;inset:0;background:var(--ink);overflow:hidden}.ep .exit{position:absolute;left:14px;top:12px;z-index:9}
+.tv{position:absolute;inset:0;overflow:hidden;container-type:size;cursor:pointer}
+.cam,.set,.stars,.acts{position:absolute;inset:0}.cam{transition:transform .45s ease-in-out;transform-origin:50% 70%}.cam.near{transform:scale(1.22)}.cam.quake{animation:quake .5s linear}
+@keyframes quake{10%,50%,90%{transform:translate(-1.6%,1%) rotate(-.6deg)}30%,70%{transform:translate(1.6%,-1.2%) rotate(.6deg)}}
+.set svg{width:100%;height:100%;display:block}.set::after{content:"";position:absolute;inset:0;background:#141046;opacity:0;transition:opacity .4s}.night .set::after{opacity:.62}
+.stars i{position:absolute;width:8cqmin;height:8cqmin;margin-left:-4cqmin;animation:twk 1.8s calc(var(--k)*.17s) ease-in-out infinite}.stars svg,.fly-star svg{width:100%;height:100%;display:block}
+@keyframes twk{50%{transform:scale(.8) rotate(12deg)}}.stars i.fall{animation:sfall 1s calc(var(--k)*.06s) ease-in forwards}@keyframes sfall{to{transform:translateY(105cqh) rotate(500deg)}}
+.acts{--g:14cqh;--z:1cqmin}@container (max-aspect-ratio:1/1){.acts{--g:23cqh;--z:1.16cqmin}}
+.act.top{z-index:3!important}
+.act{position:absolute;width:calc(var(--s)*var(--z));aspect-ratio:1;translate:-50% 0;z-index:2}.act.prop{z-index:1}.act svg{width:100%;height:100%;display:block;overflow:visible}
+.act .dir{height:100%;transition:transform .15s}.act.left .dir{transform:scaleX(-1)}.mov{height:100%;transform-origin:50% 92%}.bod{height:100%;transform-origin:50% 100%}
+.act:not(.prop) .bod{animation:idle 2.6s ease-in-out infinite}.act.fly .bod{animation:hover 2.4s ease-in-out infinite}@keyframes hover{50%{transform:translateY(-7%)}}
+.act.walk:not(.prop):not(.fly) .bod{animation:walk .36s linear infinite}@keyframes walk{25%{transform:rotate(-7deg) translateY(-5%)}75%{transform:rotate(7deg) translateY(-5%)}}
+.act.talks .bod{animation:talk .32s ease-in-out 7}@keyframes talk{50%{transform:scale(1.04,.95)}}
+.act .eye{transform-box:fill-box;transform-origin:50% 50%;animation:blink 3.7s linear infinite}@keyframes blink{0%,94%,100%{transform:none}97%{transform:scaleY(.08)}}
+.act .mou{transform-box:fill-box;transform-origin:50% 0}.act.talks .mou{animation:mou .2s linear 11}@keyframes mou{50%{transform:scaleY(2.1)}}
+.act.push:not(.prop){z-index:4}.act.push .bod{animation:push .8s ease-in-out infinite!important}@keyframes push{50%{transform:scale(1.08)}}
+.num1{position:absolute;left:50%;top:-6%;font-weight:700;font-size:14cqmin;line-height:1;color:var(--sun);-webkit-text-stroke:10px var(--ink);paint-order:stroke;animation:num1 .7s ease-out forwards;translate:-50% 0;pointer-events:none}@keyframes num1{0%{transform:scale(.3)}40%{transform:scale(1.2)}100%{transform:translateY(-60%);opacity:0}}
+.emo{position:absolute;right:-6%;top:-10%;min-width:13cqmin;height:13cqmin;padding:0 2cqmin;border-radius:7cqmin;background:#fff;display:grid;place-items:center;font-size:8.500cqmin;line-height:1;color:var(--red);animation:pop2 .35s ease-out;z-index:3}.emo svg{width:8cqmin;height:8cqmin}
+@keyframes pop2{0%{transform:scale(0)}70%{transform:scale(1.25)}}
+.sea{position:absolute;left:0;right:0;bottom:0;height:21%;z-index:3;background:linear-gradient(#3fb4e4,#1893cf);border-top:8px solid #bfeaff}.sea[hidden]{display:none!important}@container (max-aspect-ratio:1/1){.sea{height:33%}}
+.talk{position:absolute;inset:0;pointer-events:none;z-index:5;font-weight:600;font-size:clamp(19px,5.200cqmin,38px);line-height:1.2}
+.bubble{position:absolute;left:50%;transform:translateX(-50%);width:max-content;max-width:min(90cqw,760px);background:#fff;border-radius:26px;padding:.5em .8em .5em;animation:pop3 .22s ease-out;box-shadow:0 5px 0 rgba(20,30,70,.3)}
+@media(min-aspect-ratio:1/1){.bubble{left:clamp(22cqw,var(--x),78cqw);max-width:43cqw}}
+@keyframes pop3{0%{scale:.6}}
+.bubble small{display:block;font-size:.66em;font-weight:700;color:var(--blue);line-height:1.1}
+.bubble.under::after{bottom:auto!important;top:-20px;rotate:180deg}
+.bubble::after{content:"";position:absolute;bottom:-20px;left:50%;width:34px;height:24px;margin-left:-17px;background:#fff;clip-path:polygon(0 0,100% 0,50% 100%)}
+@media(max-aspect-ratio:1/1){.bubble{width:90cqw}.bubble::after{left:clamp(30px,calc(var(--x)*.98),calc(100% - 30px))}}
+.talk span{display:inline-block;animation:word .2s calc(var(--k)*.07s) ease-out backwards}@keyframes word{0%{opacity:0;transform:translateY(8px)}}
+.nx{display:inline-grid;place-items:center;vertical-align:middle;width:1.500em;height:1.500em;margin-left:.4em;border-radius:50%;background:var(--sun);animation:nx 1s .6s ease-in-out infinite}.nx svg{width:.9em;height:.9em}@keyframes nx{50%{transform:translateX(5px)}}
+.cap{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:max-content;max-width:min(92cqw,900px);background:var(--ink);color:#fff;border-radius:22px;padding:.5em .9em;text-align:center}
+.cap.shout{bottom:auto;top:26%;background:var(--sun);color:var(--ink);font-size:1.700em;font-weight:700;rotate:-3deg;border:6px solid var(--ink)}
+.fly-star{position:absolute;left:50%;top:55%;width:44cqmin;height:44cqmin;margin:-22cqmin;z-index:6;animation:flyst 2.300s ease-in-out forwards;pointer-events:none}@keyframes flyst{0%{transform:scale(0) rotate(-200deg)}25%{transform:scale(1.25)}35%,60%{transform:scale(1)}100%{transform:translateY(-90cqh) scale(.2) rotate(360deg)}}
+.title{position:absolute;inset:0;z-index:8;color:#fff;text-align:center;display:grid;grid-template-rows:minmax(0,1fr) auto auto;gap:10px;padding:8vh 16px;background:repeating-conic-gradient(from 0deg at 50% 45%,var(--f) 0 12deg,color-mix(in srgb,var(--f) 82%,#fff) 12deg 24deg)}
+.title h1{font-size:clamp(38px,10vmin,96px);line-height:1;paint-order:stroke;-webkit-text-stroke:12px var(--ink);animation:pop2 .6s .5s ease-out backwards}.title p{font-weight:700;font-size:clamp(18px,4vmin,34px)}
+.title .pals div:nth-child(1){animation:tl .7s ease-out}.title .pals div:nth-child(2){animation:tr .7s .15s ease-out backwards}@keyframes tl{0%{transform:translateX(-100vw) rotate(-60deg)}}@keyframes tr{0%{transform:translateX(100vw) rotate(60deg)}}
+.quiz{display:none}.ep.q .quiz{position:absolute;display:flex;flex-direction:column;gap:12px;right:14px;top:14px;bottom:14px;width:calc(60% - 14px);animation:qin .35s ease-out;z-index:7}@keyframes qin{0%{transform:translateX(60%);opacity:0}}
+.quiz .board{flex:1;width:100%}.ep.q .tv{inset:14px 61% 14px 14px;border-radius:28px;border:6px solid #fff;cursor:default}.ep.q .talk{display:none}.quiz .tell{width:100%;font-size:clamp(18px,3.800vmin,32px)}
+@media(max-aspect-ratio:1/1){.ep.q .tv{inset:12px 12px auto 12px;height:31%}.ep.q .quiz{left:12px;right:12px;width:auto;top:calc(31% + 22px);bottom:10px;gap:9px}.quiz .eq{font-size:clamp(30px,9vw,76px)}}
+@media(max-height:480px){.quiz .tell{font-size:17px;padding:.3em .8em}.quiz .board{flex-direction:row;padding:6px 12px}.quiz #tb{height:100%;align-self:stretch}.quiz .eq{font-size:28px}.pick .opt{min-height:46px;font-size:28px}.ep.q .quiz{gap:8px;top:8px;bottom:6px}}
 
 .hop{animation:hop .55s ease-out}
 .no{animation:no .4s}
@@ -323,6 +362,7 @@ const I={
  bulb:'<path d="M16 2a10 10 0 0 0-6 18v3h12v-3A10 10 0 0 0 16 2z" fill="#f5a800"/><path d="M11 25h10v2a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3z" fill="#1d2b4f"/>',
  gear:'<circle cx="16" cy="10" r="6" fill="#1d2b4f"/><path d="M4 29q0-11 12-11t12 11z" fill="#1d2b4f"/>',
  del:'<path d="M12 6h17v20H12L2 16z" fill="#d8383f"/><path d="m16 12 8 8m0-8-8 8" stroke="#fff" stroke-width="3" stroke-linecap="round"/>',
+ note:'<path d="M12 24V7l14-3v16" fill="none" stroke="#1c67d6" stroke-width="4" stroke-linejoin="round"/><circle cx="9" cy="24" r="4" fill="#1c67d6"/><circle cx="23" cy="20" r="4" fill="#1c67d6"/>',
  ok:'<path d="m5 17 7 8L27 7" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>'};
 const ico=n=>`<svg viewBox="0 0 32 32" aria-hidden="true">${I[n]}</svg>`;
 const star=on=>`<svg viewBox="0 0 40 40" aria-hidden="true"><path d="m20 3 5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="${on?'#ffc933':'#c9d4ea'}" stroke="${on?'#a96f00':'#7485ad'}" stroke-width="2.5" stroke-linejoin="round"/></svg>`;
@@ -404,8 +444,8 @@ const el=(x,y,rx,ry,f,o='')=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}"
 const pa=(d,f,o='')=>`<path d="${d}" fill="${f}" ${o}/>`;
 const ln=(d,c,w=4)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
 const flip=s=>`<g transform="translate(200 0) scale(-1 1)">${s}</g>`, both=s=>s+flip(s);
-const eye=(x,y,r=8)=>el(x,y,r,r*1.15,INK)+el(x+r*.3,y-r*.4,r*.35,r*.35,'#fff');
-const face=(x,y,g=20,r=8,mouth=1)=>eye(x-g,y,r)+eye(x+g,y,r)+el(x-g-11,y+15,8,5,'#ff7f8f','opacity=".5"')+el(x+g+11,y+15,8,5,'#ff7f8f','opacity=".5"')+(mouth?ln(`M${x-8} ${y+14}q8 9 16 0`,INK,4):'');
+const eye=(x,y,r=8)=>`<g class="eye">${el(x,y,r,r*1.15,INK)+el(x+r*.3,y-r*.4,r*.35,r*.35,'#fff')}</g>`;
+const face=(x,y,g=20,r=8,mouth=1)=>eye(x-g,y,r)+eye(x+g,y,r)+el(x-g-11,y+15,8,5,'#ff7f8f','opacity=".5"')+el(x+g+11,y+15,8,5,'#ff7f8f','opacity=".5"')+(mouth?`<g class="mou">${ln(`M${x-8} ${y+14}q8 9 16 0`,INK,4)}</g>`:'');
 const shade=(y=188,w=56)=>el(100,y,w,6,INK,'opacity=".2"');
 // animalito sentado, de frente
 const beast=(c,d,b,back,front,m=1)=>shade()+back+el(76,180,20,11,d)+el(124,180,20,11,d)+el(100,144,41,42,c)+el(100,152,26,30,b)+both(ln('M66 132q-8 14 4 26',d,13))+el(100,84,54,47,c)+front+face(100,84,22,8,m);
@@ -504,60 +544,6 @@ const TH={manzana:THING[0],concha:THING[1],
  gema:c=>`<path d="M5 3h10l4 5-9 10L1 8z" fill="${c}"/><path d="M5 3l5 5 5-5M1 8h18M10 8v10" stroke="#fff" stroke-width="1" opacity=".7" fill="none"/>`};
 const ROJO='#e0444a',VERDE='#6cb83f',ROSA='#f0609a',LILA='#9a4fd2',AZUL='#2f8fe0';
 // g: cuántas cosas hay en cada grupo · lay: cómo se colocan · do: qué se hace · a: respuesta
-const TALES=[
- {n:'La merienda',op:'+',w:0,who:[0,1],pp:[
-  {t:'Rex trae 3 manzanas rojas. ¡Tócalas para contarlas!',g:[3],th:['manzana'],c:[ROJO],do:'count'},
-  {t:'Triceratops trae 2 verdes. ¡Cuéntalas también!',g:[3,2],th:['manzana','manzana'],c:[ROJO,VERDE],do:'count',only:[1,0]},
-  {t:'Ahora las juntan. ¡Cuéntalas todas!',g:[3,2],th:['manzana','manzana'],c:[ROJO,VERDE],lay:'join',do:'count',eq:'3 + 2'},
-  {t:'¿Cuántas manzanas hay?',g:[3,2],th:['manzana','manzana'],c:[ROJO,VERDE],lay:'join',eq:'3 + 2 = ?',a:5},
-  {t:'¡Sumar es juntar!',g:[3,2],th:['manzana','manzana'],c:[ROJO,VERDE],lay:'join',eq:'3 + 2 = 5'}]},
- {n:'Más conchas',op:'+',w:1,who:[20,22],pp:[
-  {t:'Cangrejo ya tiene 6 conchas.',g:[6],th:['concha'],c:[ROSA],eq:'6'},
-  {t:'Delfín le trae 3 más.',g:[6,3],th:['concha','concha'],c:[ROSA,LILA],eq:'6 + 3'},
-  {t:'No empieces otra vez. ¡Sigue contando desde el 6!',g:[6,3],th:['concha','concha'],c:[ROSA,LILA],do:'count',only:[1,0],from:6,eq:'6 + 3'},
-  {t:'¿Cuántas conchas hay?',g:[6,3],th:['concha','concha'],c:[ROSA,LILA],eq:'6 + 3 = ?',a:9},
-  {t:'Guarda el número grande y sigue contando: 7, 8, 9.',g:[6,3],th:['concha','concha'],c:[ROSA,LILA],eq:'6 + 3 = 9'}]},
- {n:'La caja de 10',op:'+',w:4,who:[36,32],pp:[
-  {t:'Robot tiene 8 galletas. En su caja caben 10.',g:[8],th:['galleta'],lay:'ten',eq:'8'},
-  {t:'¿Cuántos huecos quedan en la caja?',g:[8],th:['galleta'],lay:'ten',eq:'8 + ? = 10',a:2},
-  {t:'Dragón trae 5 galletas. ¡Toca 2 para llenar la caja!',g:[8,5],th:['galleta','galleta'],lay:'ten',do:'fill',need:2,eq:'8 + 5'},
-  {t:'La caja tiene 10 y fuera hay 3. ¿Cuántas son?',g:[10,3],th:['galleta','galleta'],lay:'ten',eq:'10 + 3 = ?',a:13},
-  {t:'Primero llena el 10. ¡Así es más fácil!',g:[10,3],th:['galleta','galleta'],lay:'ten',eq:'8 + 5 = 13'}]},
- {n:'El fantasma glotón',op:'−',w:3,who:[8,35],pp:[
-  {t:'León hace 5 galletas. ¡Cuéntalas!',g:[5],th:['galleta'],do:'count'},
-  {t:'Fantasmita tiene hambre. ¡Toca 2 galletas para dárselas!',g:[5],th:['galleta'],do:'take',need:2,eq:'5 − 2'},
-  {t:'¿Cuántas galletas quedan?',g:[5],th:['galleta'],gone:2,eq:'5 − 2 = ?',a:3},
-  {t:'¡Restar es quitar!',g:[5],th:['galleta'],gone:2,eq:'5 − 2 = 3'}]},
- {n:'La ola traviesa',op:'−',w:1,who:[19,17],pp:[
-  {t:'Tortuga tiene 9 conchas en la arena.',g:[9],th:['concha'],c:[ROSA],eq:'9'},
-  {t:'¡Una ola! Toca 3 conchas y cuenta hacia atrás.',g:[9],th:['concha'],c:[ROSA],do:'take',need:3,eq:'9 − 3'},
-  {t:'¿Cuántas conchas quedan?',g:[9],th:['concha'],c:[ROSA],gone:3,eq:'9 − 3 = ?',a:6},
-  {t:'Para restar, cuenta hacia atrás: 8, 7, 6.',g:[9],th:['concha'],c:[ROSA],gone:3,eq:'9 − 3 = 6'}]},
- {n:'¿Quién tiene más?',op:'−',w:2,who:[10,12],pp:[
-  {t:'Panda tiene 7 bambús. Conejo tiene 4 zanahorias.',g:[7,4],th:['bambu','zanahoria'],lay:'rows'},
-  {t:'Mira las parejas. ¡Toca los bambús que están solos!',g:[7,4],th:['bambu','zanahoria'],lay:'rows',do:'count',only:[0,4],eq:'7 − 4'},
-  {t:'¿Cuántos más tiene Panda?',g:[7,4],th:['bambu','zanahoria'],lay:'rows',eq:'7 − 4 = ?',a:3},
-  {t:'Restar también es ver cuántos hay de más.',g:[7,4],th:['bambu','zanahoria'],lay:'rows',eq:'7 − 4 = 3'}]},
- {n:'Las cestas del hada',op:'×',w:0,who:[24,30],pp:[
-  {t:'El hada tiene 3 cestas, con 2 flores en cada una.',g:[2,2,2],th:['flor'],c:[ROSA]},
-  {t:'¡Toca cada cesta y cuenta de 2 en 2!',g:[2,2,2],th:['flor'],c:[ROSA],do:'row',eq:'2 + 2 + 2'},
-  {t:'3 veces 2 flores, ¿cuántas son?',g:[2,2,2],th:['flor'],c:[ROSA],eq:'3 × 2 = ?',a:6},
-  {t:'Multiplicar es sumar lo mismo varias veces.',g:[2,2,2],th:['flor'],c:[ROSA],eq:'3 × 2 = 6'}]},
- {n:'El huerto',op:'×',w:2,who:[28,12],pp:[
-  {t:'Gnomo planta 4 filas, con 5 zanahorias en cada una.',g:[5,5,5,5],th:['zanahoria'],lay:'rows'},
-  {t:'¡Toca cada fila y cuenta de 5 en 5!',g:[5,5,5,5],th:['zanahoria'],lay:'rows',do:'row',eq:'5 + 5 + 5 + 5'},
-  {t:'4 filas de 5, ¿cuántas son?',g:[5,5,5,5],th:['zanahoria'],lay:'rows',eq:'4 × 5 = ?',a:20},
-  {t:'Con filas iguales se cuenta a saltos: 5, 10, 15, 20.',g:[5,5,5,5],th:['zanahoria'],lay:'rows',eq:'4 × 5 = 20'}]},
- {n:'El espejo mágico',op:'×',w:4,who:[39,31],pp:[
-  {t:'Unicornio pone 3 filas de 4 gemas. ¡Toca cada fila!',g:[4,4,4],th:['gema'],c:[AZUL],lay:'rows',do:'row',eq:'3 × 4'},
-  {t:'¿Cuántas gemas hay?',g:[4,4,4],th:['gema'],c:[AZUL],lay:'rows',eq:'3 × 4 = ?',a:12},
-  {t:'La reina gira el espejo: 4 filas de 3. ¡Toca cada fila!',g:[3,3,3,3],th:['gema'],c:[LILA],lay:'rows',do:'row',eq:'4 × 3'},
-  {t:'¿Y ahora cuántas hay?',g:[3,3,3,3],th:['gema'],c:[LILA],lay:'rows',eq:'4 × 3 = ?',a:12},
-  {t:'¡Da igual el orden! Siempre salen 12.',g:[3,3,3,3],th:['gema'],c:[LILA],lay:'rows',eq:'3 × 4 = 4 × 3'}]}];
-const OPN={'+':'Sumar','−':'Restar','×':'Multiplicar'},OPC={'+':'blue','−':'red','×':'teal'};
-const page=()=>TALES[V.h].pp[V.p];
-const canTap=(p,g,i)=>p.do==='count'?!p.only||(g===p.only[0]&&i>=p.only[1]):p.do==='take'||p.do==='row'||(p.do==='fill'&&g===1)||p.a!==undefined;
-const need=p=>p.a!==undefined||!p.do?0:p.need||(p.do==='row'?p.g.length:p.only?p.g[p.only[0]]-p.only[1]:p.g.reduce((a,b)=>a+b,0));
 function taleBoard(p){
   const m=V.m,g=p.do==='fill'?[p.g[0]+m.length,p.g[1]-m.length]:p.g,S2=23,total=p.g[0];
   let s='',W=0,H=0,x0=0,k0=0;
@@ -583,14 +569,6 @@ function taleBoard(p){
   const mw=Math.max(W,120),mh=Math.max(H,52);
   return `<svg viewBox="${-(mw-W)/2-3} ${-(mh-H)/2-3} ${mw+6} ${mh+6}">${s}</svg>`;
 }
-const taleDone=()=>{const p=page();return p.a!==undefined?!!V.ok:V.m.length>=need(p)};
-function taleDraw(){ // tablero, cuenta y botón; el resto de la escena no se toca
-  const p=page(),done=taleDone(),last=V.p===TALES[V.h].pp.length-1;
-  $('#tb').innerHTML=taleBoard(p);
-  $('#te').innerHTML=(p.eq||'').split(' ').map(t=>t==='?'?`<span class="box ${V.ok?'good':''}">${V.ok?p.a:'?'}</span>`:`<span>${t}</span>`).join('');
-  $('#tn').innerHTML=p.a!==undefined&&!V.ok?`<div class="pick">${V.op.map(n=>`<button class="opt" data-do="tpick" data-v="${n}" ${V.bad.includes(n)?'disabled':''}>${n}</button>`).join('')}</div>`:`<button class="big" data-do="tnext" ${done?'':'style="visibility:hidden"'}>${last?'¡Fin!':'Seguir'}</button>`;
-}
-
 /* ---------- Paisajes ---------- */
 const tree=(x,y,s,c,d)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-8" y="-50" width="16" height="54" fill="#7a4a21"/><circle cy="-88" r="48" fill="${c}"/><path d="M-38-60a48 48 0 0 0 86-28 60 60 0 0 1-86 28z" fill="${d}"/></g>`;
 const palm=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-10 0Q0-90 24-170l14 4Q16-80 12 0z" fill="#a8682f"/>${[-160,-125,-60,-20,20].map(r=>`<path d="M0 0q50-40 110 6-60-10-110-6z" fill="${r%40?'#2f9b4e':'#1f7d3c'}" transform="translate(30 -168) rotate(${r})"/>`).join('')}<circle cx="26" cy="-158" r="9" fill="#6b3f1d"/><circle cx="40" cy="-156" r="9" fill="#7a4a21"/></g>`;
@@ -618,11 +596,266 @@ const SC=[
   <circle cx="190" cy="220" r="54" fill="#4fc3d9"/><path d="M148 188a54 54 0 1 0 90 58 60 60 0 0 1-90-58z" fill="#2a8fa8"/>
   <path d="M0 620q560-170 1200 0v180H0z" fill="#b9a7e6"/><path d="M0 700q560-120 1200 0v100H0z" fill="#9a84d1"/>${[[180,680,60],[560,640,80],[1000,680,56]].map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r/4}" fill="#8068bd"/>`).join('')}`];
 let bgNow=-1;
-function scene(w){if(w===bgNow)return;bgNow=w;$('#bg').innerHTML=`<svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="${SKY[w][0]}"/><stop offset=".75" stop-color="${SKY[w][1]}"/></linearGradient></defs><rect width="1200" height="800" fill="url(#sky)"/>${SC[w]()}</svg>`}
+const sceneSvg=(w,id)=>`<svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="sky-${id}" x2="0" y2="1"><stop stop-color="${SKY[w][0]}"/><stop offset=".75" stop-color="${SKY[w][1]}"/></linearGradient></defs><rect width="1200" height="800" fill="url(#sky-${id})"/>${SC[w]()}</svg>`;
+function scene(w){if(w===bgNow)return;bgNow=w;$('#bg').innerHTML=sceneSvg(w,'bg')}
+
+/* ---------- La serie «Las nueve estrellas»: cada episodio es una lista de momentos ----------
+   bg mundo noche · in quién x cómo tamaño altura · mv quién x ms · out quién lado · say quién texto · cap texto
+   do quién gesto · emo quién signo · fx sonido · cam temblor|cerca|lejos · mus tema · tap quién veces texto
+   quiz cuenta · star (la estrella vuelve al cielo) · all momentos a la vez · wait ms */
+Object.assign(TH,{estrella:()=>`<path d="m10 1.500 2.600 5.600 6 .6-4.500 4 1.300 6.100L10 14.700l-5.400 3.100 1.300-6.100-4.500-4 6-.6z" fill="#ffc933" stroke="#c98a00" stroke-width="1"/>`,
+ caja:()=>`<rect x="1.500" y="1.500" width="17" height="17" rx="2.500" fill="#c98a4b" stroke="#8a5423" stroke-width="1.500"/><path d="M3 3l14 14M17 3 3 17" stroke="#8a5423" stroke-width="1.500"/>`,
+ pila:()=>`<rect x="5" y="4" width="10" height="15" rx="2.500" fill="#4fb548"/><rect x="8" y="1.500" width="4" height="3" rx="1" fill="#51658a"/><path d="m11 6-4 6h3l-1 5 4-6.500h-3z" fill="#ffe27a"/>`,
+ cubo:()=>`<path d="M3 7h14l-2 11.500H5z" fill="#7288a8"/><ellipse cx="10" cy="7" rx="7" ry="2.500" fill="#3fb4e4"/><path d="M3 7q7-10 14 0" fill="none" stroke="#51658a" stroke-width="1.300"/>`,
+ bandera:c=>`<path d="M5 2v17" stroke="#7a4a21" stroke-width="2" stroke-linecap="round"/><path d="M6 2.500 17 6.500 6 11z" fill="${c}"/>`,
+ huella:()=>`<ellipse cx="10" cy="13" rx="5" ry="4.500" fill="#7a4a21"/><circle cx="4.500" cy="7.500" r="2" fill="#7a4a21"/><circle cx="10" cy="5" r="2.200" fill="#7a4a21"/><circle cx="15.500" cy="7.500" r="2" fill="#7a4a21"/>`,
+ globo:c=>`<path d="M10 14v5" stroke="#51658a" stroke-width="1"/><ellipse cx="10" cy="8" rx="6" ry="7" fill="${c}"/><ellipse cx="7.800" cy="5.500" rx="1.300" ry="2" fill="#fff" opacity=".7"/><path d="m8.500 16 1.500-2 1.500 2z" fill="${c}"/>`,
+ luz:()=>`<circle cx="10" cy="10" r="9" fill="#ffe27a" opacity=".5"/><circle cx="10" cy="10" r="5" fill="#ffc933"/>`});
+const box=(x,y,k=34)=>`<rect x="${x}" y="${y}" width="${k}" height="${k}" rx="4" fill="#c98a4b" stroke="#8a5423" stroke-width="3"/>`+ln(`M${x+5} ${y+5}l${k-10} ${k-10}m0-${k-10}-${k-10} ${k-10}`,'#8a5423',3);
+const bigStar=`<path d="m100 22 24 52 57 6-43 38 13 56-51-29-51 29 13-56-43-38 57-6z" fill="#ffd84a" stroke="#c98a00" stroke-width="6" stroke-linejoin="round"/>`+face(100,100,17,7);
+const PROPS={
+ estrella:bigStar,
+ arbol:pa('M86 110h28l6 84H80z','#7a4a21')+el(100,72,72,62,'#3f9b3c')+pa('M40 96a72 62 0 0 0 130-52 80 72 0 0 1-130 52z','#2d7d33')+`<g class="pst" transform="translate(66 -8) scale(.34)">${bigStar}</g>`,
+ torre:[0,1,2,3,4].map(i=>box(80+(i%2?5:-3),160-i*36)).join(''),
+ torreRota:shade()+box(20,156)+box(66,160)+box(112,152)+box(150,160)+box(84,122),
+ barco:pa('M10 128h180l-30 52H40z','#d8383f')+pa('M10 128h180l-6 12H16z','#a8232a')+pa('M96 20h8v108h-8z','#7a4a21')+pa('M108 26q64 40 66 90h-66zM90 40q-44 34-52 76h52z','#fff')+el(66,156,9,9,'#fff')+el(100,156,9,9,'#fff')+el(134,156,9,9,'#fff'),
+ isla:pa('M10 186q90-70 180 0z','#f5cd78')+`<g transform="translate(-10 34) scale(.82)">${palm(110,170,.9)}</g>`+`<g class="pst" transform="translate(22 92) scale(.32)">${bigStar}</g>`,
+ cohete:pa('M100 4q46 44 40 126H60Q54 48 100 4z','#e8eefb')+pa('M100 4q26 26 34 60H66Q74 30 100 4z','#e0444a')+pa('M60 96 26 158l36-14zm80 0 34 62-36-14z','#e0444a')+el(100,88,20,20,'#1c67d6')+el(100,88,13,13,'#a8e4ff')+`<rect x="72" y="130" width="56" height="14" rx="5" fill="#7288a8"/>`,
+ fuego:pa('M66 10h68q8 60-34 176Q58 70 66 10z','#f0643c')+pa('M80 10h40q4 40-20 110Q76 50 80 10z','#ffd84a'),
+ astro:el(100,120,86,78,'#e7e1cf')+el(66,104,18,13,'#cfc6ab')+el(130,140,22,15,'#cfc6ab')+el(120,86,10,8,'#cfc6ab')+`<g class="pst" transform="translate(66 -6) scale(.34)">${bigStar}</g>`,
+ cabana:pa('M30 92h140v100H30z','#8a5a32')+ln('M30 116h140M30 140h140M30 166h140','#6b4122',4)+pa('M10 98 100 18l90 80-14 10-76-66-76 66z','#fff')+`<rect x="82" y="126" width="38" height="66" rx="6" fill="#4a2c14"/><rect x="132" y="116" width="28" height="28" rx="4" fill="#ffe27a"/><rect x="42" y="116" width="28" height="28" rx="4" fill="#ffe27a"/>`,
+ castillo:pa('M24 190V96h22v16h16V96h20v16h36V96h20v16h16V96h22v94z','#f0c469')+pa('M72 96V52h14v12h28V52h14v44z','#f0c469')+pa('M84 190v-34q16-22 32 0v34z','#a8763a')+ln('M100 52V34','#7a4a21',5)+`<g class="pst" transform="translate(70 -22) scale(.3)">${bigStar}</g>`+pa('M24 112h16v78H24z','#d9a648'),
+ ola:pa('M0 200V120Q20 20 110 26q60 6 60 60-20-30-50-18-30 16-6 54 20 34 86 30v48z','#2f9fe0')+pa('M110 26q60 6 60 60-20-30-50-18l-14-10q-10-20 4-32z','#e6f8ff')+ln('M22 170q22-60 60-76M50 186q18-36 44-44','#8bd3f0',7),
+ meta:pa('M20 30h12v164H20zM168 30h12v164h-12z','#7288a8')+`<rect x="16" y="24" width="168" height="42" rx="6" fill="#fff" stroke="#1d2b4f" stroke-width="4"/>`+Array.from({length:16},(_,i)=>i%2?'':`<rect x="${20+(i%8)*20+(i>7?20:0)}" y="${i>7?46:28}" width="20" height="17" fill="#1d2b4f"/>`).join(''),
+ globos:[[60,60,'#e0444a'],[100,40,'#ffc933'],[140,60,'#2f8fe0'],[80,96,'#4fb548'],[122,96,'#f27fc4']].map(([x,y,c])=>ln(`M${x} ${y+26}L100 190`,'#51658a',2.500)+el(x,y,24,28,c)+el(x-8,y-9,5,8,'#fff','opacity=".6"')).join(''),
+ zanahoria:pa('M62 66q38-20 76 0-4 80-38 134-34-54-38-134z','#f28b3c')+ln('M72 96h26m6 30h22m-44 24h22','#c45d0a',5)+pa('M100 66Q60 60 58 14q36 6 42 46Q96 20 104 0q22 20 0 60 8-38 44-44 0 44-48 50z','#3f9b3c'),
+ nube:pa('M36 150q-32-4-30-34 4-28 36-26 8-46 56-46 42 0 54 40 40-6 42 32 0 32-34 34z','#fff'),
+ espejo:el(100,96,66,86,'#ffc933')+el(100,96,54,74,'#a8e4ff')+pa('M66 60q14-26 40-30L70 128q-14-30-4-68z','#fff','opacity=".7"')+pa('M78 176h44l14 20H64z','#c98a00')+el(100,10,10,10,'#d8383f'),
+ lampara:pa('M70 60h60l18 74H52z','#ffe27a')+pa('M94 134h12v44H94z','#7a4a21')+el(100,184,36,10,'#7a4a21')+`<g transform="translate(62 58) scale(.38)">${bigStar}</g>`,
+ pimienta:pa('M66 60h68l8 120H58z','#e8eefb')+pa('M66 60q0-36 34-36t34 36z','#7288a8')+el(86,44,4,4,INK)+el(100,38,4,4,INK)+el(114,44,4,4,INK)+pa('M64 96h72l4 46H60z','#d8383f')
+};
+const CAST={rex:0,tri:1,bebe:7,leon:8,panda:10,zorro:11,conejo:12,buho:13,pulpo:17,tortuga:19,cangrejo:20,hada:24,trasto:27,gnomo:28,luna:29,reina:31,dragon:32,peludo:33,buu:35,robot:36,uni:39};
+const FLY=['luna','hada','reina','buu'];
+const NAMES={luna:'Luna',rex:'Rex',trasto:'Trasto',tri:'Tri',cangrejo:'Capitán Cangrejo',robot:'Robot',dragon:'Dragón',leon:'León',buu:'Fantasmita',tortuga:'Tortuga',pulpo:'Pulpo',panda:'Panda',conejo:'Conejo',hada:'Flora',peludo:'Peludo',gnomo:'Gnomo',reina:'La reina',uni:'Unicornio',buho:'Búho'};
+
+const TALES=[
+{n:'El gran estornudo',op:'+',w:0,who:[0,27],l:'Sumar es juntar',e:'3 + 2 = 5',b:[
+ ['bg',0,1],['mus','noche'],['sky',9],['cap','Cada noche, el hada Luna enciende nueve estrellas.'],
+ ['in','luna',30,'up'],['say','luna','¡Buenas noches, estrellitas mías!'],
+ ['mus','sigilo'],['in','trasto',82,'r'],['say','trasto','Je, je, je… Soy Trasto. ¡Y quiero esas estrellas!'],
+ ['in','pimienta',62,'pop',16],['say','trasto','¿Qué es esto? ¿Pi… mien… ta?'],['do','trasto','oler'],
+ ['say','trasto','Aaaa… aaaa…'],['cam','cerca'],['say','trasto','¡¡AAAACHÍÍÍÍS!!'],['all',['do','trasto','achis'],['cam','temblor'],['fx','crash'],['fall'],['do','luna','susto']],['wait',900],
+ ['cam','lejos'],['emo','luna','!'],['say','luna','¡Mis estrellas! ¡Se han caído las nueve!'],['say','trasto','Yo no he sido. ¡Adiós!'],['out','trasto','r',500],
+ ['mus','feliz'],['in','rex',72,'r'],['say','rex','¡Ya voy, ya voy…! ¡Uy!'],['do','rex','caer'],['fx','boing'],['wait',500],['do','rex','salto'],
+ ['say','rex','¡Yo te ayudo a encontrarlas!'],
+ ['bg',0],['in','arbol',50,'pop',62],['in','rex',18,'l'],['in','luna',84,'r'],['say','luna','¡Mira! ¡Hay una en lo alto del árbol!'],
+ ['do','rex','salto'],['do','rex','salto'],['say','rex','¡Uf! No llego. Tengo los brazos muy cortos.'],
+ ['tap','arbol',5,'¡Sacude el árbol! Tócalo 5 veces.'],['say','rex','Nada. ¡Está muy enganchada!'],
+ ['out','luna','up',500],['in','tri',84,'r'],['say','tri','¡Hagamos una torre de cajas!'],
+ ['quiz',{t:'Rex trae 3 cajas y Tri trae 2. ¡Tócalas todas para juntarlas!',g:[3,2],th:['caja'],do:'count',lay:'join',eq:'3 + 2 = ?',a:5}],
+ ['out','arbol','fade'],['in','torre',50,'up',50],['fx','pop'],['say','rex','¡Cinco cajas! ¡Allá voy!'],['mv','rex',50,500],['lift','rex',44],
+ ['say','rex','¡Casi, casi…! ¡Necesito más cajas!'],
+ ['quiz',{t:'La torre tiene 5 cajas y Tri pone 2 más. ¿Cuántas son?',g:[5,2],th:['caja'],eq:'5 + 2 = ?',a:7}],
+ ['say','rex','¡LA TENGO! Pero… ¿por qué se mueve esto?'],['do','torre','tiembla'],['say','tri','Ay, ay, ay…'],
+ ['all',['cam','temblor'],['fx','crash'],['out','torre','fade'],['lift','rex',0],['do','rex','girar']],['in','torreRota',50,'pop',44],['do','rex','caer'],['cam','lejos'],
+ ['emo','rex','♪'],['say','rex','Estoy bien. ¡Y la estrella también!'],['star'],['all',['do','rex','baile'],['do','tri','baile']],
+ ['mus','sigilo'],['in','trasto',90,'r',26],['say','trasto','Grrr… ¡La próxima será mía!']]},
+
+{n:'¡Barco con agujero!',op:'+',w:1,who:[20,0],l:'Guarda el número grande y sigue contando',e:'6 + 3 = 9',b:[
+ ['bg',1],['mus','feliz'],['cap','Una estrella ha caído en una isla, en medio del mar.'],['in','rex',22,'l'],['in','luna',48,'up'],
+ ['say','rex','¿Y cómo llegamos? Yo nado como una piedra.'],['fx','boing'],['in','cangrejo',80,'r'],['say','cangrejo','¡Alto ahí, marineros de agua dulce!'],
+ ['say','cangrejo','Soy el Capitán Cangrejo. Mi barco funciona con conchas.'],['say','rex','¿Con conchas?'],['say','cangrejo','¡Pues claro! La gasolina huele fatal.'],
+ ['quiz',{t:'El barco ya tiene 6 conchas. Mete 3 más y sigue contando: 7…',g:[6,3],th:['concha'],c:[ROSA,LILA],do:'count',only:[1,0],from:6,eq:'6 + 3 = ?',a:9}],
+ ['say','cangrejo','¡Nueve! ¡Todos a bordo!'],
+ ['bg',1],['sea',1],['mus','accion'],['in','barco',50,'l',66],['in','rex',40,'pop',24,24],['in','cangrejo',62,'pop',22,24],['say','rex','¡Soy el rey del maaaar!'],
+ ['mus','sigilo'],['in','trasto',90,'r',26],['say','trasto','Je, je. Voy a quitar este taponcito…'],['fx','pop'],['say','trasto','¡Plop!'],['out','trasto','r',400],
+ ['all',['cam','temblor'],['fx','agua'],['do','barco','tiembla']],['mus','accion'],['emo','cangrejo','!'],['say','cangrejo','¡Entra agua! ¡Nos hundimooos!'],['say','rex','¡Coged los cubos!'],
+ ['tap','barco',6,'¡Saca el agua! Toca el barco 6 veces.'],
+ ['quiz',{t:'Ya habéis sacado 7 cubos. ¡Sacad 4 más! ¿Cuántos son?',g:[7,4],th:['cubo'],eq:'7 + 4 = ?',a:11}],
+ ['say','cangrejo','¡Once cubos! ¡Estamos salvados!'],['say','rex','¿Y con qué tapamos el agujero?'],['say','cangrejo','Con tu cola, grandullón.'],['do','rex','salto'],['fx','boing'],['emo','rex','?'],['say','rex','Je… Me hace cosquillas un pez.'],
+ ['bg',1],['mus','feliz'],['in','isla',66,'pop',64],['in','rex',24,'l'],['in','cangrejo',40,'l',28],['say','rex','¡Tierra! ¡Y la estrella!'],['star'],['all',['do','rex','baile'],['do','cangrejo','baile']],['say','cangrejo','¡Hip, hip, conchas!']]},
+
+{n:'Robot sin pilas',op:'+',w:4,who:[36,32],l:'Primero llena el 10',e:'8 + 5 = 13',b:[
+ ['bg',4],['mus','sigilo'],['cap','La siguiente estrella brilla… ¡en la luna!'],['in','cohete',72,'pop',62],['in','robot',42,'pop'],['in','rex',16,'l'],
+ ['say','rex','¡Hola, Robot! ¿Nos llevas a la luna?'],['emo','robot','Zzz'],['say','rex','¿Robot? ¿Hola? ¿Hay alguien en casa?'],['tap','robot',4,'¡Llama a la puerta de Robot! Tócalo 4 veces.'],
+ ['say','robot','Sin… pi… las… Bzzz…'],['do','robot','caer'],['fx','crash'],['in','dragon',88,'r',34],['say','dragon','¡Yo tengo pilas! Las uso para mi linterna.'],
+ ['quiz',{t:'En la caja de Robot hay 8 pilas y caben 10. ¡Toca 2 para llenarla!',g:[8,5],th:['pila'],lay:'ten',do:'fill',need:2,eq:'8 + 5 = ?',a:13}],
+ ['do','robot','salto'],['mus','feliz'],['say','robot','¡BIP, BOP! ¡Trece pilas! ¡Me siento FENOMENAL!'],['do','robot','girar'],['say','robot','¡Todos al cohete!'],
+ ['all',['out','robot','fade'],['out','rex','fade'],['out','dragon','l']],['mv','cohete',50,500],['say','','Tres… dos… uno…'],['all',['cam','temblor'],['fx','cohete'],['out','cohete','up',1400]],
+ ['bg',4],['mus','noche'],['in','astro',70,'pop',60],['in','rex',30,'up'],['say','rex','¡Pesoooo muy pooocooo!'],['do','rex','flota'],
+ ['in','trasto',8,'l',30,34],['say','trasto','¡Me escondí en el cohete! ¡La estrella es…'],['do','trasto','girar'],['say','trasto','…míaaaaa! ¡Que me voy volandooo!'],['mv','trasto',88,1600],['emo','trasto','!'],
+ ['say','rex','¡Hay que echarle una cuerda! Robot, ¡más energía!'],
+ ['quiz',{t:'Hay 9 pilas en la caja y 4 fuera. ¿Cuántas son? Piensa en llenar el 10.',g:[9,4],th:['pila'],lay:'ten',eq:'9 + 4 = ?',a:13}],
+ ['mv','trasto',52,700],['fx','boing'],['do','trasto','caer'],['say','trasto','Esto… gracias. ¡Pero sigo siendo malo, eh!'],['do','trasto','salto'],['out','trasto','l',500],['say','rex','Qué duende más raro.'],['star'],['do','rex','baile']]},
+
+{n:'La cabaña del fantasma',op:'−',w:3,who:[35,8],l:'Restar es quitar',e:'8 − 3 = 5',b:[
+ ['bg',3,1],['mus','sigilo'],['cap','Hace frío. Es de noche. Y en esa cabaña… se oyen ruidos.'],['in','cabana',66,'pop',64],['in','rex',20,'l'],['in','leon',40,'l'],
+ ['say','leon','Yo no tengo miedo. Soy un león.'],['fx','fantasma'],['say','','¡Uuuuuuh…!'],['all',['do','leon','susto'],['do','rex','susto']],['say','leon','¡MAMÁÁÁ!'],['say','rex','¿No eras un león?'],['say','leon','Un león… prudente.'],
+ ['tap','cabana',3,'¡Llama a la puerta! Toca la cabaña 3 veces.'],['all',['out','cabana','fade'],['cam','temblor'],['fx','crash']],['in','buu',72,'up',44],['say','buu','¡BUUUUUU!'],['do','leon','caer'],['fx','boing'],
+ ['wait',500],['say','buu','Perdón. ¿Tenéis algo de comer?'],['emo','rex','?'],['say','rex','¿No quieres asustarnos?'],['say','buu','Es que… me ruge la barriga. ¡Ese era el ruido!'],['mus','feliz'],['do','leon','salto'],['say','leon','¡Haber empezado por ahí! He hecho galletas.'],
+ ['quiz',{t:'León tiene 8 galletas. ¡Toca 3 para dárselas a Fantasmita!',g:[8],th:['galleta'],do:'take',need:3,eq:'8 − 3 = ?',a:5}],
+ ['fx','ñam'],['say','buu','¡Ñam, ñam, ÑAM!'],['do','buu','girar'],['say','buu','¡Qué ricas! ¿Me das dos más?'],
+ ['quiz',{t:'Quedan 5 galletas y se come 2. ¿Cuántas quedan?',g:[5],th:['galleta'],gone:2,eq:'5 − 2 = ?',a:3}],
+ ['fx','ñam'],['say','buu','¡BUUUURP! Uy, perdón.'],['do','rex','risa'],['do','leon','risa'],['say','buu','Tomad. La uso de lámpara para leer cuentos.'],['in','estrella',50,'pop',30],['say','rex','¡Es nuestra estrella!'],['out','estrella','fade'],['star'],['say','leon','¿Ves? Yo sabía que era bueno.'],['do','buu','risa'],['say','buu','¡Bu!'],['do','leon','caer'],['fx','boing']]},
+
+{n:'La máquina de olas',op:'−',w:1,who:[19,27],l:'Para restar, cuenta hacia atrás',e:'9 − 3 = 6',b:[
+ ['bg',1],['mus','feliz'],['cap','Hoy es el concurso de castillos de arena.'],['in','castillo',50,'up',58],['in','tortuga',16,'l'],['in','rex',84,'r'],
+ ['say','tortuga','He tardado… muuucho… rato.'],['say','rex','¡Tiene nueve banderas! Y arriba… ¡LA ESTRELLA!'],['mus','sigilo'],['in','trasto',70,'up',26,46],['say','trasto','¡Con mi máquina de olas os voy a mojar!'],['say','trasto','Botón rojo… ¡CLIC!'],['fx','pop'],['out','trasto','up',400],
+ ['mus','accion'],['in','ola',8,'l',60],['say','rex','¡Una ola gigaaante!'],['all',['mv','ola',110,1300],['fx','agua'],['cam','temblor'],['do','tortuga','girar']],['out','ola','fade'],
+ ['quiz',{t:'La ola se lleva 3 banderas. Tócalas y cuenta hacia atrás: 8…',g:[9],th:['bandera'],c:[ROJO],do:'take',need:3,eq:'9 − 3 = ?',a:6}],
+ ['say','tortuga','Mis… ban… de… ras…'],['do','tortuga','triste'],['say','rex','¡Y viene otra! ¡Que alguien la pare!'],['in','pulpo',34,'up',50],['fx','agua'],['say','pulpo','¡Con ocho brazos paro ocho olas!'],['in','ola',2,'l',54],['tap','pulpo',8,'¡Ayuda a Pulpo! Tócalo 8 veces, una por brazo.'],['all',['out','ola','l',500],['fx','agua'],['do','pulpo','salto']],
+ ['say','pulpo','¡Toma, toma y toma!'],
+ ['quiz',{t:'Había 11 conchas de adorno y el agua se llevó 4. ¿Cuántas quedan?',g:[11],th:['concha'],c:[ROSA],gone:4,eq:'11 − 4 = ?',a:7}],
+ ['in','ola',98,'r',40],['mus','feliz'],['in','trasto',92,'r',26],['say','trasto','¿Y esta ola por qué viene hacia MÍ?'],['all',['mv','trasto',130,900],['mv','ola',130,900],['fx','agua']],['do','rex','risa'],['say','tortuga','Eso… le pasa… por… correr.'],['star'],['all',['do','pulpo','baile'],['do','rex','baile'],['do','tortuga','baile']],['say','rex','¡Y el premio es para Tortuga!']]},
+
+{n:'La gran carrera',op:'−',w:2,who:[12,10],l:'Restar también es ver cuántos hay de más',e:'7 − 4 = 3',b:[
+ ['bg',2],['mus','feliz'],['cap','¡Bienvenidos a la Gran Carrera de la Selva!'],['in','meta',82,'pop',46],['in','conejo',18,'l'],['in','panda',42,'l'],
+ ['say','conejo','Soy el más rápido del mundo mundial.'],['say','panda','Yo… acabo de desayunar.'],['emo','panda','Zzz'],['in','rex',66,'r',30],['say','rex','El premio es… ¡una estrella! ¿Preparados?'],
+ ['tap','rex',3,'¡Da la salida! Toca a Rex 3 veces.'],['mus','accion'],['all',['mv','conejo',62,700],['mv','panda',50,1300],['fx','boing']],['say','conejo','¡Ja! ¡Te gano por muchísimo!'],
+ ['quiz',{t:'Conejo da 7 saltos y Panda da 4. ¡Toca los saltos que Conejo lleva de más!',g:[7,4],th:['huella'],lay:'rows',do:'count',only:[0,3+1],eq:'7 − 4 = ?',a:3}],
+ ['say','conejo','¡Tres de ventaja! Me da tiempo a una siesta.'],['do','conejo','caer'],['emo','conejo','Zzz'],['mus','sigilo'],['in','trasto',94,'r',28],['say','trasto','Je, je. Muevo la meta un poquito…'],['all',['mv','meta',20,900],['mv','trasto',28,900]],['fx','boing'],['say','trasto','¡Ahora se gana corriendo al revés!'],['out','trasto','l',400],
+ ['say','panda','¿Eh? ¿La meta estaba ahí?'],['mus','accion'],['do','conejo','salto'],['say','conejo','¡Que me duermo! ¿Dónde estoy?'],['mv','conejo',84,500],['fx','boing'],['say','conejo','¡¿Dónde está la metaaaa?!'],
+ ['quiz',{t:'Panda está a 9 pasos y Tortuga a 5. ¿Cuántos pasos más le faltan a Panda?',g:[9,5],th:['huella'],lay:'rows',eq:'9 − 5 = ?',a:4}],
+ ['in','tortuga',4,'l',32],['say','tortuga','Hola… Pasaba… por aquí…'],['mv','tortuga',20,1600],['fx','brillo'],['say','rex','¡TORTUGA GANA LA CARRERA!'],['all',['do','conejo','susto'],['do','panda','salto']],['mus','feliz'],['say','conejo','¡¿QUÉEEE?!'],['say','tortuga','Yo solo… iba… a comprar… el pan.'],['star'],['all',['do','rex','risa'],['do','panda','baile'],['do','conejo','baile']]]},
+
+{n:'El monstruo con cosquillas',op:'×',w:0,who:[33,24],l:'Multiplicar es sumar lo mismo varias veces',e:'3 × 2 = 6',b:[
+ ['bg',0],['mus','sigilo'],['cap','En el prado, algo enorme hace temblar el suelo.'],['all',['cam','temblor'],['fx','paso']],['wait',500],['all',['cam','temblor'],['fx','paso']],['in','rex',20,'l',34],['in','hada',42,'up',34],['in','peludo',76,'r',66],
+ ['say','peludo','¡GROOOAAAR!'],['all',['do','rex','susto'],['do','hada','susto']],['say','rex','¡Un monstruo! ¡Hazte el dormido!'],['say','peludo','Groar… ¡snif! ¡Me pica la espaldaaaa!'],['emo','hada','!'],['say','hada','¡Pobrecito! ¡Tiene la estrella enredada en el pelo!'],['in','estrella',84,'pop',15,20],['fx','brillo'],
+ ['tap','peludo',6,'¡Hazle cosquillas! Toca a Peludo 6 veces.'],['do','peludo','risa'],['mus','feliz'],['say','peludo','¡JA, JA, JA! ¡Para, paraaa!'],['say','hada','No sale. ¡Con aroma de flores se pondrá blandito!'],
+ ['quiz',{t:'Flora trae 3 cestas con 2 flores. ¡Toca cada cesta y cuenta de 2 en 2!',g:[2,2,2],th:['flor'],c:[ROSA],do:'row',eq:'3 × 2 = ?',a:6}],
+ ['say','peludo','Mmm… ¡Qué bien huele!'],['do','peludo','baile'],['say','rex','¡La veo! Pero está altísima…'],['say','hada','¡Necesitas globos, dino!'],
+ ['quiz',{t:'Hay 4 manojos con 2 globos cada uno. ¿Cuántos globos son?',g:[2,2,2,2],th:['globo'],c:[ROJO,AZUL,'#ffb400',LILA],eq:'4 × 2 = ?',a:8}],
+ ['in','globos',20,'up',40,30],['say','rex','¡Vuelooo! ¡Soy un pájaro! ¡Soy un avión!'],['all',['lift','rex',40],['lift','globos',64]],['all',['mv','rex',66,1000],['mv','globos',66,1000]],['say','rex','¡Te tengo, estrella!'],['fx','pop'],['say','','¡Pum!'],['all',['out','globos','fade'],['lift','rex',0],['do','rex','girar'],['fx','caida']],['do','rex','caer'],['do','peludo','salto'],['cam','temblor'],
+ ['say','rex','He caído… en blandito.'],['say','peludo','¡Abrazooo!'],['star'],['all',['do','peludo','baile'],['do','hada','baile'],['do','rex','baile']]]},
+
+{n:'La zanahoria gigante',op:'×',w:2,who:[28,12],l:'Con filas iguales, cuenta a saltos',e:'4 × 5 = 20',b:[
+ ['bg',2],['mus','feliz'],['cap','La estrella se ha quedado encima de una nube.'],['in','nube',72,'up',44,42],['in','estrella',72,'pop',18,64],['in','rex',20,'l'],['in','gnomo',46,'l'],
+ ['say','rex','¿Tienes una escalera muy, muy, MUY larga?'],['say','gnomo','Mejor: ¡semillas mágicas de zanahoria!'],['in','conejo',88,'r'],['say','conejo','¿Alguien ha dicho ZANAHORIA?'],['do','conejo','salto'],['say','gnomo','Tú, ni tocarlas. ¡A plantar!'],
+ ['quiz',{t:'4 filas con 5 zanahorias. ¡Toca cada fila y cuenta de 5 en 5!',g:[5,5,5,5],th:['zanahoria'],lay:'rows',do:'row',eq:'4 × 5 = ?',a:20}],
+ ['say','gnomo','¡Veinte! Ahora, a regar.'],
+ ['quiz',{t:'3 filas de cubos, con 5 en cada una. ¿Cuántos cubos son?',g:[5,5,5],th:['cubo'],lay:'rows',eq:'3 × 5 = ?',a:15}],
+ ['fx','agua'],['all',['cam','temblor'],['fx','paso']],['emo','rex','?'],['say','rex','¿Por qué tiembla el suelo?'],['mus','accion'],['out','gnomo','l',300],['in','zanahoria',46,'up',30],['say','','¡Crece!'],['size','zanahoria',52],['fx','boing'],['say','','¡Y crece!'],['size','zanahoria',84],['fx','boing'],
+ ['in','trasto',46,'pop',26,57],['say','trasto','¡Socorro! ¡Estaba robando esta y me ha subidooo!'],['do','rex','risa'],['tap','zanahoria',5,'¡Trepa! Toca la zanahoria 5 veces.'],['mv','rex',66,500],['lift','rex',44],['say','rex','¡Hola, nube! ¡Hola, estrella!'],['star'],
+ ['mus','sigilo'],['say','conejo','Solo un mordisquito…'],['fx','ñam'],['wait',300],['fx','ñam'],['all',['out','zanahoria','fade'],['fx','caida'],['lift','trasto',0],['lift','rex',0],['do','trasto','girar']],['all',['do','trasto','caer'],['cam','temblor']],['say','trasto','¡Ay, mi culete!'],['mus','feliz'],['say','conejo','¡BURP! Estaba un poco dura.'],['all',['do','rex','risa'],['do','conejo','baile']]]},
+
+{n:'El secreto de Trasto',op:'×',w:4,who:[31,27],l:'El orden no importa: sale lo mismo',e:'3 × 4 = 4 × 3',b:[
+ ['bg',4],['mus','noche'],['cap','Solo falta una estrella. Está en el palacio de los espejos.'],['in','espejo',56,'pop',66],['in','rex',16,'l'],['in','luna',34,'up'],['in','reina',86,'up'],
+ ['say','reina','El espejo solo se abre con gemas… ¡bien contadas!'],
+ ['quiz',{t:'3 filas de 4 gemas. ¡Toca cada fila y cuenta de 4 en 4!',g:[4,4,4],th:['gema'],c:[AZUL],lay:'rows',do:'row',eq:'3 × 4 = ?',a:12}],
+ ['do','espejo','girar'],['fx','brillo'],['say','reina','¡Oh! El espejo se ha dado la vuelta.'],['say','rex','¿Y ahora hay que contar otra vez?'],
+ ['quiz',{t:'Ahora son 4 filas de 3 gemas. ¿Cuántas hay?',g:[3,3,3,3],th:['gema'],c:[LILA],lay:'rows',eq:'4 × 3 = ?',a:12}],
+ ['say','luna','¡Doce también! ¡Son las mismas, pero giradas!'],['tap','espejo',3,'¡Di la palabra mágica! Toca el espejo 3 veces.'],['all',['out','espejo','fade'],['fx','brillo'],['cam','temblor']],
+ ['bg',4,1],['mus','triste'],['in','trasto',50,'pop'],['in','estrella',66,'pop',24],['do','trasto','triste'],['say','trasto','Snif… snif…'],['in','rex',16,'l'],['in','luna',84,'up'],['say','rex','¡Trasto! ¿Estás… llorando?'],['say','trasto','Yo no quería ser malo.'],['say','trasto','Es que me da miedo la oscuridad.'],['wait',500],['say','luna','¿Por eso querías las estrellas?'],['say','trasto','Con una cerquita… ya no tengo miedo.'],
+ ['do','rex','triste'],['say','rex','Yo también dormía con la luz encendida.'],['mus','feliz'],['say','luna','¡Tengo una idea! ¡Una lámpara de lucecitas!'],
+ ['quiz',{t:'Luna hace 2 filas de 5 lucecitas. ¿Cuántas son?',g:[5,5],th:['luz'],lay:'rows',eq:'2 × 5 = ?',a:10}],
+ ['in','lampara',34,'pop',34],['fx','brillo'],['do','trasto','salto'],['emo','trasto','!'],['say','trasto','¿Es… para mí? ¡GRACIAS!'],['say','trasto','Tomad vuestra estrella. Y perdón.'],['out','estrella','fade'],['star'],
+ ['bg',0,1],['sky',9],['in','rex',14,'l',32],['in','luna',32,'up',32],['in','trasto',50,'pop',32],['in','peludo',70,'r',42],['in','robot',90,'r',30],['say','luna','¡Las nueve estrellas brillan otra vez!'],['say','trasto','¡Y yo tengo amigos! ¿Puedo tener también pimien…?'],['say','','¡NOOOOO!'],
+ ['all',['do','rex','baile'],['do','luna','baile'],['do','trasto','baile'],['do','peludo','baile'],['do','robot','baile']],['cap','Y colorín, colorado… ¡esta aventura se ha acabado!']]}
+];
+const OPN={'+':'Sumar','−':'Restar','×':'Multiplicar'},OPC={'+':'blue','−':'red','×':'teal'};
+
+/* ---------- Música y efectos de la serie ---------- */
+const HZ=n=>440*2**((n-69)/12);
+const TUNES={feliz:[190,[72,0,76,79,0,76,74,0,71,74,79,0,77,74,71,0,72,76,79,84,0,79,76,0,77,74,71,67,72,0,0,0],[48,43,48,43,50,43,48,48]],
+ noche:[380,[76,0,79,83,0,79,76,0,74,0,77,81,0,77,74,0],[45,41,43,48]],sigilo:[230,[57,0,60,0,63,62,0,0,57,0,60,0,56,57,0,0],[33,33,32,33]],
+ accion:[130,[69,69,72,69,74,69,72,69,67,67,71,67,72,67,71,67],[45,45,43,43]],triste:[460,[72,71,69,0,67,65,64,0],[45,41]]};
+let mt=0;
+function blip(f,v,d,type='triangle',to){if(!S.sound)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.02)}catch(e){}}
+function hiss(d,v,f){if(!S.sound||!ac)return;try{const n=ac.sampleRate*d|0,b=ac.createBuffer(1,n,ac.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n);const o=ac.createBufferSource(),q=ac.createBiquadFilter(),g=ac.createGain();o.buffer=b;q.type='lowpass';q.frequency.value=f;g.gain.value=v;o.connect(q).connect(g).connect(ac.destination);o.start()}catch(e){}}
+function music(n){clearInterval(mt);mt=0;const t=TUNES[n];if(!t)return;let i=0;mt=setInterval(()=>{if(document.hidden)return;const m=t[1][i%t[1].length];if(m)blip(HZ(m),.045,t[0]/600);if(i%4===0)blip(HZ(t[2][(i/4)%t[2].length]),.07,.3,'sine');i++},t[0])}
+const FX={boing:()=>blip(160,.2,.35,'sine',620),pop:()=>blip(700,.18,.09,'sine',220),crash:()=>{hiss(.7,.5,900);blip(110,.25,.5,'sine',40)},agua:()=>hiss(1.1,.4,1500),brillo:()=>tone([1047,1319,1568,2093],.08),cohete:()=>{hiss(1.6,.6,600);blip(80,.2,1.5,'sawtooth',400)},fantasma:()=>blip(300,.14,1.2,'sine',620),caida:()=>blip(1200,.14,.8,'sine',160),paso:()=>blip(70,.4,.35,'sine',35),'ñam':()=>[0,140,280].forEach(d=>setTimeout(()=>blip(240,.16,.08,'square',120),d))};
+
+/* ---------- El teatro ---------- */
+let run=0,acts={},tapNow=null,waitTap=null,tapAt=0;
+const nap=ms=>new Promise(r=>setTimeout(r,calm()?Math.min(ms,20):ms));
+const fx=n=>FX[n]?.();
+// los ojos parpadean y la boca se mueve al hablar
+const actor=id=>PROPS[id]||(id==='rex'?`<g transform="translate(4 14) scale(.92)">${dino(S.dino).replace(/<\/?svg[^>]*>/g,'').replace(/(<circle cx="126"[^>]*>)(<circle[^>]*>)(<circle[^>]*>)/,'<g class="eye">$1$2$3</g>').replace('<path d="M130 80','<path class="mou" d="M130 80')}</g>`:CARDS[CAST[id]][3]());
+const MOVES={
+ salto:[[{t:'none'},{t:'scale(1.12,.85)',o:.2},{t:'translateY(-42%) scale(.94,1.08)',o:.5},{t:'scale(1.1,.88)',o:.85},{t:'none'}],520],
+ susto:[[{t:'none'},{t:'translateY(-22%) scale(.9,1.2)',o:.2},{t:'translateX(-4%)',o:.4},{t:'translateX(4%)',o:.5},{t:'translateX(-4%)',o:.6},{t:'translateX(4%)',o:.7},{t:'translateX(-3%)',o:.85},{t:'none'}],800],
+ tiembla:[[{t:'none'},{t:'rotate(-5deg)'},{t:'rotate(5deg)'},{t:'rotate(-6deg)'},{t:'rotate(6deg)'},{t:'rotate(-4deg)'},{t:'none'}],700],
+ girar:[[{t:'none'},{t:'rotate(720deg)'}],800],
+ caer:[[{t:'none'},{t:'rotate(100deg) translateX(-8%)',o:.35},{t:'rotate(82deg)',o:.5},{t:'rotate(90deg)',o:.85},{t:'none'}],1300],
+ baile:[[{t:'none'},{t:'rotate(-10deg) translateY(-10%)'},{t:'none'},{t:'rotate(10deg) translateY(-10%)'},{t:'none'},{t:'rotate(-10deg) translateY(-10%)'},{t:'none'},{t:'rotate(10deg) translateY(-10%)'},{t:'none'}],1500],
+ risa:[[{t:'none'},{t:'translateY(-5%) rotate(-3deg)'},{t:'none'},{t:'translateY(-5%) rotate(3deg)'},{t:'none'},{t:'translateY(-5%) rotate(-3deg)'},{t:'none'}],800],
+ triste:[[{t:'none'},{t:'scale(1.06,.9)',o:.3},{t:'scale(1.06,.9) rotate(-3deg)',o:.6},{t:'none'}],1300],
+ flota:[[{t:'none'},{t:'translateY(-50%) rotate(20deg)'},{t:'translateY(-30%) rotate(-15deg)'},{t:'none'}],2000],
+ oler:[[{t:'none'},{t:'translateX(-14%) rotate(-10deg)'},{t:'translateX(-14%) rotate(-10deg) scale(1.04)'},{t:'none'}],900],
+ achis:[[{t:'none'},{t:'rotate(16deg) scale(1.15)',o:.35},{t:'translateX(-24%) rotate(-28deg) scale(1.2,.9)',o:.5},{t:'none'}],900]};
+const pose=a=>{a.e.style.cssText=`left:${a.x}%;bottom:calc(${a.y+(a.fly?5:0)}*var(--z) + var(--g));--s:${a.s}`};
+const slide=(a,ms)=>{a.e.style.transition=calm()?'none':`left ${ms}ms linear,bottom ${ms}ms ease-in-out,width .5s cubic-bezier(.3,1.6,.6,1)`};
+const EMO={'!':'<b>!</b>','?':'<b>?</b>','Zzz':'<b>Zzz</b>','♪':ico('note')};
+const STEP={
+ async bg(w,n){const t=$('.tv');await iris(0);acts={};$('.set').innerHTML=sceneSvg(w,'ep');$('.acts').innerHTML='';$('.stars').innerHTML='';t.classList.toggle('night',!!n);$('.cam').className='cam';$('.sea').hidden=true;await iris(1)},
+ async sea(){$('.sea').hidden=false},
+ async sky(n){$('.stars').innerHTML=Array.from({length:n},(_,i)=>`<i style="left:${9+i*10.200}%;top:${[9,17,7,14,5,14,7,17,9][i]}%;--k:${i}">${star(1)}</i>`).join('');if(n)fx('brillo')},
+ async fall(){document.querySelectorAll('.stars i').forEach(e=>e.classList.add('fall'));fx('caida');setTimeout(()=>$('.stars')&&($('.stars').innerHTML=''),calm()?0:1700)},
+ async in(id,x,how='pop',s=40,y=0){
+  const a=acts[id]={x,s,y,fly:FLY.includes(id)},e=a.e=document.createElement('div');e.className='act'+(a.fly?' fly':'')+(PROPS[id]?' prop':'')+(id==='estrella'?' top':'');e.dataset.do='poka';e.dataset.v=id;
+  e.innerHTML=`<div class="dir"><div class="mov"><div class="bod"><svg viewBox="0 0 200 200">${actor(id)}</svg></div></div></div>`;
+  $('.acts').append(e);
+  const o={l:[-25,y],r:[125,y],up:[x,220]}[how];
+  if(o&&!calm()){a.x=o[0];a.y=o[1];pose(a);void e.offsetWidth;a.x=x;a.y=y;const ms=how==='up'?700:Math.abs(o[0]-x)*13;e.classList.toggle('left',how==='r'&&!PROPS[id]);if(how!=='up')e.classList.add('walk');pose(a);slide(a,ms);await nap(ms+60);e.classList.remove('walk')}
+  else{pose(a);e.classList.toggle('left',how==='r'&&!PROPS[id]);if(!calm()){fx('pop');e.querySelector('.mov').animate([{transform:'scale(0)'},{transform:'scale(1.15)',offset:.6},{transform:'none'}],420)}await nap(420)}},
+ async mv(id,x,ms){const a=acts[id];a.e.classList.toggle('left',x<a.x&&!PROPS[id]);a.e.classList.add('walk');a.x=x;pose(a);slide(a,ms);await nap(ms+40);a.e.classList.remove('walk')},
+ async lift(id,y){const a=acts[id];a.y=y;pose(a);slide(a,600);await nap(640)},
+ async size(id,s){const a=acts[id];a.s=s;pose(a);slide(a,500);await nap(560)},
+ async out(id,how,ms=700){const a=acts[id];if(!a)return;delete acts[id];if(how==='fade'){a.e.style.transition='opacity .3s';a.e.style.opacity=0;await nap(300)}else{if(how==='up')a.y=220;else a.x=how==='l'?-40:140;a.e.classList.toggle('left',how==='l'&&!PROPS[id]);a.e.classList.add('walk');pose(a);slide(a,ms);await nap(ms)}a.e.remove()},
+ async do(id,m){const a=acts[id];if(!a)return;const [k,d]=MOVES[m];if(m==='salto')fx('boing');if(!calm())a.e.querySelector('.mov').animate(k.map(f=>({transform:f.t,...(f.o!==undefined?{offset:f.o}:{})})),{duration:d,easing:'ease-in-out'});await nap(d)},
+ async emo(id,s){const a=acts[id];if(!a)return;const e=document.createElement('div');e.className='emo';e.innerHTML=EMO[s];a.e.append(e);if(s==='!')fx('pop');setTimeout(()=>e.remove(),s==='Zzz'?3500:2200);await nap(500)},
+ async fx(n){fx(n)},
+ async mus(n){music(n)},
+ async wait(ms){await nap(ms)},
+ async cam(m){const c=$('.cam');if(m==='temblor'){c.classList.remove('quake');void c.offsetWidth;c.classList.add('quake');buzz(120)}else c.className='cam '+(m==='cerca'?'near':'');await nap(m==='temblor'?350:500)},
+ async say(id,t){await talk(id,t)},
+ async cap(t){await talk(null,t)},
+ async all(...l){await Promise.all(l.map(([k,...a])=>STEP[k](...a)))},
+ async tap(id,n,t){const a=acts[id];$('.talk').innerHTML=`<p class="cap">${t}</p>`;say(t);a.e.classList.add('push');
+  await new Promise(r=>{let c=0;tapNow={id,f(){c++;fx('boing');buzz(25);const b=document.createElement('div');b.className='num1';b.textContent=c;a.e.append(b);setTimeout(()=>b.remove(),700);
+   if(!calm())a.e.querySelector('.mov').animate([{transform:'none'},{transform:'scale(1.12,.88) rotate(-4deg)'},{transform:'rotate(4deg)'},{transform:'none'}],240);if(c>=n){tapNow=null;r()}}}});
+  a.e.classList.remove('push');$('.talk').innerHTML='';fx('brillo');await nap(500)},
+ async quiz(p){
+  V.q=p;V.m=[];V.bad=[];V.ok=0;const o=new Set([p.a]);for(const x of shuffle([1,-1,2,-2]))if(o.size<3&&p.a+x>0)o.add(p.a+x);V.op=[...o].sort((a,b)=>a-b);
+  $('.tell').textContent=p.t;say(p.t);const still=()=>Object.values(acts).forEach(a=>a.e.style.transition='none');still();$('.ep').classList.add('q');quizDraw();fx('pop');
+  await new Promise(r=>{V.go=r});await nap(1500);still();$('.ep').classList.remove('q');V.q=null;await nap(250)},
+ async star(){
+  const n=Object.keys({...S.tales,[V.h]:1}).length,e=document.createElement('div');e.className='fly-star';document.querySelectorAll('.acts .pst').forEach(x=>x.remove());if(acts.estrella)STEP.out('estrella','fade');e.innerHTML=`<svg viewBox="0 0 200 200">${bigStar}</svg>`;$('.tv').append(e);tone([523,659,784,1047,1319,1568],.12);buzz([60,40,120]);party();
+  await nap(2300);e.remove();await talk(null,n>1?`¡Ya hay ${n} estrellas en el cielo!`:'¡La primera estrella vuelve al cielo!')}
+};
+async function iris(open){const t=$('.tv');if(!t)return;if(!calm())t.animate(open?[{clipPath:'circle(0% at 50% 55%)'},{clipPath:'circle(80% at 50% 55%)'}]:[{clipPath:'circle(80% at 50% 55%)'},{clipPath:'circle(0% at 50% 55%)'}],{duration:520,easing:'ease-in-out',fill:open?'none':'forwards'}).id=open?'':'cerrar';await nap(530);if(open)t.getAnimations().filter(a=>a.id==='cerrar').forEach(a=>a.cancel())}
+function talk(id,t){
+  const a=(id&&acts[id])||null,b=$('.talk');
+  const words=t.split(' ').map((w,i)=>`<span style="--k:${i}">${w}</span>`).join(' '),nx=`<i class="nx">${ico('fwd')}</i>`;
+  b.innerHTML=a?`<div class="bubble" style="--x:${Math.max(8,Math.min(92,a.x))}%"><small>${NAMES[id]||''}</small>${words}${nx}</div>`:`<p class="cap ${id===''?'shout':''}">${words}${nx}</p>`;
+  if(a){ // encima de quien habla; si no cabe, debajo
+    const u=b.firstElementChild,v=$('.tv').getBoundingClientRect(),q=a.e.getBoundingClientRect(),h=u.offsetHeight,min=u.offsetLeft-u.offsetWidth/2>80?12:74;
+    let y=q.top-v.top-h-20;if(y<min){const low=q.bottom-v.top+18;if(low+h<v.height-8){y=low;u.classList.add('under')}else y=min}
+    u.style.top=Math.min(y,v.height-h-24)+'px'}
+  $('#live').textContent=t;a?.e.classList.add('talks');if(a)[0,90,180,270].slice(0,Math.min(4,t.split(' ').length)).forEach((d,i)=>setTimeout(()=>blip(220+(id.length*47)%260+i%2*60,.05,.07,'square'),d));
+  tapAt=Date.now();
+  return new Promise(r=>{waitTap=()=>{waitTap=null;b.innerHTML='';a?.e.classList.remove('talks');r()}});
+}
+async function playEp(h){
+  const me=++run,t=TALES[h],alive=()=>me===run&&V.s==='ep';
+  music('feliz');await nap(2600);if(!alive())return;$('.title').remove();
+  for(const [k,...a] of t.b){await STEP[k](...a);if(!alive())return}
+  await iris(0);if(!alive())return;
+  const nw=!S.tales[h];S.tales[h]=1;const won=nw&&Object.keys(S.tales).length%3===0;if(won)S.packs++; // un sobre cada tres episodios nuevos
+  save();show('taleend',{h,won});party();tone([523,659,784,1047,784,1047],.14);say('Fin del episodio');
+}
+const canTap=(p,g,i)=>p.do==='count'?!p.only||(g===p.only[0]&&i>=p.only[1]):p.do==='take'||p.do==='row'||(p.do==='fill'&&g===1)||!p.do;
+const need=p=>!p.do?0:p.need||(p.do==='row'?p.g.length:p.only?p.g[p.only[0]]-p.only[1]:p.g.reduce((a,b)=>a+b,0));
+function quizDraw(){ // primero se hace con las manos y luego se responde
+  const p=V.q,ready=V.m.length>=need(p);
+  $('#tb').innerHTML=taleBoard(p);
+  $('#te').innerHTML=p.eq.split(' ').map(t=>t==='?'?`<span class="box ${V.ok?'good':''}">${V.ok?p.a:'?'}</span>`:`<span>${t}</span>`).join('');
+  $('#tn').innerHTML=`<div class="pick" ${ready?'':'style="visibility:hidden"'}>${V.op.map(n=>`<button class="opt" data-do="tpick" data-v="${n}" ${V.bad.includes(n)||(V.ok&&n!==p.a)?'disabled':''}>${n}</button>`).join('')}</div>`;
+}
+
 
 /* ---------- Pantallas ---------- */
 const chr=i=>`<svg viewBox="0 0 200 200" aria-hidden="true">${CARDS[i][3]()}</svg>`;
-const taleGo=(h,p)=>show('tale',{h,p,m:[],bad:[],ok:0,op:null});
 let V={s:'home'},timer=0,sure=false;           // V: pantalla y partida en curso
 const later=(f,ms)=>{clearTimeout(timer);timer=setTimeout(f,ms)};
 const wOf=l=>Math.floor(l/10);
@@ -642,15 +875,16 @@ const SCREENS={
  dinos(){scene(0);const n=dinosOpen();
   app.innerHTML=top_('Mis dinos')+`<div class="cards fill">${DINOS.map((d,i)=>`<button class="card ${i===S.dino?'me':''}" data-do="dino" data-v="${i}" ${i<n?'':'disabled'}><div class="mini">${dino(i)}</div>${i<n?d[0]:`${i*5} niveles`}</button>`).join('')}</div>`},
  tales(){scene(0);
-  app.innerHTML=top_('Historias')+`<div class="tales fill">${TALES.map((t,i)=>`<button class="tcard" style="--f:var(--${OPC[t.op]})" data-do="tale" data-v="${i}" aria-label="${OPN[t.op]}: ${t.n}${S.tales[i]?', leída':''}"><span class="art" style="background:${FAM[t.who[0]>>3][2]}">${cardArt(t.who[0])}</span><b>${t.n}</b><i>${t.op}</i>${S.tales[i]?`<u>${star(1)}</u>`:''}</button>`).join('')}</div>`},
- tale(){const t=TALES[V.h],p=page();scene(t.w);
-  if(p.a!==undefined&&!V.op){const o=new Set([p.a]);for(const x of shuffle([1,-1,2,-2]))if(o.size<3&&p.a+x>0)o.add(p.a+x);V.op=[...o].sort((a,b)=>a-b)}
-  app.innerHTML=`<div class="bar"><button class="ico" data-do="tales" aria-label="Salir">${ico('back')}</button><h2><span class="tag" style="display:inline-block">${t.n}</span></h2><div class="steps" role="img" aria-label="Escena ${V.p+1} de ${t.pp.length}">${t.pp.map((_,i)=>`<i class="${i<=V.p?'y':''}"></i>`).join('')}</div></div>
-  <p class="tell">${p.t}</p><div class="stage fill"><div class="who a">${chr(t.who[0])}</div><div class="board"><div id="tb"></div><div class="eq" id="te"></div></div><div class="who z">${chr(t.who[1])}</div></div><div id="tn"></div>`;
-  taleDraw();say(p.t)},
+  app.innerHTML=top_('Las nueve estrellas',`<span class="tag" style="font-weight:700">${Object.keys(S.tales).length}/9</span>`)+`<div class="tales fill">${TALES.map((t,i)=>`<button class="tcard" style="--f:var(--${OPC[t.op]})" data-do="tale" data-v="${i}" aria-label="${OPN[t.op]}: ${t.n}${S.tales[i]?', leída':''}"><span class="art" style="background:${FAM[t.who[0]>>3][2]}">${cardArt(t.who[0])}</span><b><small>Episodio ${i+1}</small>${t.n}</b><i>${t.op}</i>${S.tales[i]?`<u>${star(1)}</u>`:''}</button>`).join('')}</div>`},
+ ep(){const t=TALES[V.h];scene(t.w);
+  app.innerHTML=`<div class="ep"><div class="tv" data-do="adv"><div class="cam"><div class="set"></div><div class="stars"></div><div class="acts"></div><div class="sea" hidden></div></div><div class="talk"></div></div>
+  <div class="quiz"><p class="tell"></p><div class="board"><div id="tb"></div><div class="eq" id="te"></div></div><div id="tn"></div></div>
+  <div class="title" style="--f:var(--${OPC[t.op]})"><div class="pals">${t.who.map(i=>`<div>${chr(i)}</div>`).join('')}</div><p>Las nueve estrellas · ${V.h+1}</p><h1>${t.n}</h1></div>
+  <button class="ico exit" data-do="tales" aria-label="Salir">${ico('back')}</button></div>`;
+  playEp(V.h)},
  taleend(){const t=TALES[V.h],nx=V.h+1<TALES.length;scene(t.w);
-  app.innerHTML=`<div class="end fill"><h1>¡Has aprendido!</h1><h2 class="tag">${t.pp.at(-1).eq}</h2><div class="pals"><div class="hop">${chr(t.who[0])}</div><div class="hop">${chr(t.who[1])}</div></div>
-  <div class="menu">${V.won?`<button class="big gift" data-do="packs">¡Un sobre!<span class="badge">${S.packs}</span></button>`:''}<button class="big" data-do="freego" data-v="${t.op}">Practicar</button>${nx?`<button class="big alt" data-do="tale" data-v="${V.h+1}">Otra historia</button>`:'<button class="big alt" data-do="tales">Historias</button>'}</div></div>`},
+  app.innerHTML=`<div class="end fill"><h1>¡Fin!</h1><h2 class="tag learn">${t.l}<br><b>${t.e}</b></h2><div class="pals"><div class="hop">${chr(t.who[0])}</div><div class="hop">${chr(t.who[1])}</div></div>
+  <div class="menu">${V.won?`<button class="big gift" data-do="packs">¡Un sobre!<span class="badge">${S.packs}</span></button>`:''}${nx?`<button class="big" data-do="tale" data-v="${V.h+1}">Siguiente</button>`:''}<button class="big alt" data-do="freego" data-v="${t.op}">Practicar</button><button class="big alt" data-do="tales">Salir</button></div></div>`},
  album(){const w=V.w||0;scene(w);
   const arrow=(d,n,t)=>`<button class="ico" data-do="album" data-v="${w+d}" aria-label="${t}" ${FAM[w+d]?'':'style="visibility:hidden"'}>${ico(n)}</button>`,got=[0,1,2,3,4,5,6,7].filter(i=>S.cards[w*8+i]).length;
   app.innerHTML=top_(`${FAM[w][0]} ${got}/8`,arrow(-1,'back','Familia anterior')+arrow(1,'fwd','Familia siguiente'))+
@@ -689,7 +923,7 @@ const SCREENS={
   ${V.gift?`<h2 class="tag">¡Nuevo amigo: ${DINOS[V.gift][0]}!</h2>`:''}
   <div class="menu">${pass&&!last?`<button class="big" data-do="level" data-v="${V.l+1}">Siguiente</button>`:''}${S.packs?`<button class="big gift" data-do="packs">Abrir sobre<span class="badge">${S.packs}</span></button>`:''}<button class="big ${pass&&!last?'alt':''}" data-do="level" data-v="${V.l}">Otra vez</button><button class="big alt" data-do="map">Niveles</button></div></div>`}
 };
-function show(s,o){clearTimeout(timer);V=o||{s};V.s=s;SCREENS[s]()}
+function show(s,o){clearTimeout(timer);run++;music();tapNow=waitTap=null;V=o||{s};V.s=s;SCREENS[s]()}
 
 /* ---------- La partida ---------- */
 const start=l=>show('play',{l,qs:lesson(l),i:0,first:[],typed:'',tries:0});
@@ -781,18 +1015,17 @@ const DO={
  album:v=>show('album',{w:v!==undefined?+v:V.s==='album'?V.w:0}),
  card:v=>{tone([523,784]);show('card',{i:+v})},
  packs:()=>show('packs'),
- tales:()=>show('tales'),tale:v=>taleGo(+v,0),
- it:v=>{const p=page(),ask=p.a!==undefined;if(ask&&V.ok)return;
+ tales:()=>show('tales'),tale:v=>show('ep',{h:+v}),
+ adv:()=>{if(waitTap&&Date.now()-tapAt>(calm()?0:350))waitTap()},
+ poka:v=>{if(tapNow){if(tapNow.id===v||PROPS[tapNow.id])tapNow.f()}else DO.adv()},
+ it:v=>{const p=V.q;if(!p||V.ok)return;
   const k=p.do==='row'?'r'+v.split('.')[0]:p.do==='fill'?'f'+V.m.length:v;
-  if(V.m.includes(k)||(!ask&&V.m.length>=need(p)))return;
-  V.m.push(k);buzz(20);const n=V.m.length;tone([p.do==='take'?660-n*50:392+n*(p.do==='row'?70:38)],.12);taleDraw();
-  if(!ask&&taleDone()){tone([523,659,784]);hops()}},
- tpick:v=>{const p=page();if(V.ok)return;
-  if(+v===p.a){V.ok=1;tone([523,659,784]);buzz(40);$('.tell').textContent='¡Eso es!';say('¡Eso es!');taleDraw();hops()}
-  else{V.bad.push(+v);V.m=[];tone([240,200],.16,'sine');taleDraw();$('.tell').textContent=p.eq.startsWith('8 + ?')?'¡Casi! Cuenta los huecos vacíos.':page().th.length>1&&p.lay==='rows'?'¡Casi! Cuenta los que están solos.':'¡Casi! Toca las cosas para contarlas.';say($('.tell').textContent)}},
- tnext:()=>{if(!taleDone())return;const h=V.h;if(V.p<TALES[h].pp.length-1){tone([600],.05);taleGo(h,V.p+1);return}
-  const nw=!S.tales[h];S.tales[h]=1;const won=nw&&Object.keys(S.tales).length%3===0;if(won)S.packs++; // un sobre cada tres historias nuevas
-  save();show('taleend',{h,won});party();tone([523,659,784,1047,784,1047],.14);say('¡Has aprendido!')},
+  if(V.m.includes(k)||(p.do&&V.m.length>=need(p)))return;
+  V.m.push(k);buzz(20);const n=V.m.length;tone([p.do==='take'?660-n*50:392+n*(p.do==='row'?70:38)],.12);quizDraw();
+  if(p.do&&n>=need(p)){tone([523,659,784]);$('.tell').textContent='¡Muy bien! ¿Cuántas son?';if(p.do==='take')$('.tell').textContent='¡Muy bien! ¿Cuántas quedan?';if(p.only&&p.lay==='rows')$('.tell').textContent='¡Muy bien! ¿Cuántos hay de más?';say($('.tell').textContent)}},
+ tpick:v=>{const p=V.q;if(!p||V.ok)return;
+  if(+v===p.a){V.ok=1;tone([523,659,784,1047]);buzz(40);$('.tell').textContent='¡Eso es!';say('¡Eso es!');quizDraw();Object.keys(acts).forEach(id=>PROPS[id]||STEP.do(id,'salto'));V.go()}
+  else{V.bad.push(+v);if(!p.do)V.m=[];tone([240,200],.16,'sine');quizDraw();$('.tell').textContent=p.lay==='rows'&&p.op!=='×'&&p.eq.includes('−')?'¡Casi! Mira cuántos no tienen pareja.':'¡Casi! Toca las cosas para contarlas.';say($('.tell').textContent)}},
  open:()=>{if(S.packs<1||V.tear)return;
   if(V.s!=='packs')show('packs');
   const c=openPack();S.packs--;save();V.tear=1; // las cartas ya son suyas aunque salga a mitad
@@ -819,17 +1052,17 @@ const DO={
 };
 app.addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(b&&!b.disabled)DO[b.dataset.do](b.dataset.v,b)});
 app.addEventListener('change',e=>{if(e.target.id==='openlvl'){S.open=+e.target.value;save()}});
-const hops=()=>document.querySelectorAll('.who svg').forEach(e=>{e.classList.remove('hop');void e.getBoundingClientRect();e.classList.add('hop')});
 addEventListener('keydown',e=>{
   if((e.key==='Enter'||e.key===' ')&&e.target.closest?.('g[data-do]')){e.preventDefault();DO.it(e.target.closest('g[data-do]').dataset.v);return}
+  if((e.key==='Enter'||e.key===' ')&&V.s==='ep'&&!e.target.closest?.('button')){e.preventDefault();if(tapNow)tapNow.f();else DO.adv();return}
   if(V.s!=='play'||S.mode!=='k'||e.ctrlKey||e.metaKey||e.altKey)return;
   if(/^[0-9]$/.test(e.key))DO.key(e.key);else if(e.key==='Backspace')DO.del();else if(e.key==='Enter'){e.preventDefault();DO.ok()}
 });
 
 /* ---------- Arranque: si la página se actualiza, sigue donde estaba ---------- */
 const hot=window.claude?.hot;
-hot?.snapshot?.(()=>({v:V}));
-const boot=d=>{const v=d&&d.v;if(v&&SCREENS[v.s]){if(v.s==='play'&&v.i>=v.qs.length)start(v.l);else show(v.s,v)}else show('home')};
+hot?.snapshot?.(()=>({v:V.s==='ep'?{s:'ep',h:V.h}:V}));
+const boot=d=>{const v=d&&d.v;if(v&&SCREENS[v.s]){if(v.s==='play'&&v.i>=v.qs.length)start(v.l);else if(v.s==='ep')show('ep',{h:v.h});else show(v.s,v)}else show('home')};
 if(hot?.ready)hot.ready(boot);else boot(hot?.data);
 }
 </script>
